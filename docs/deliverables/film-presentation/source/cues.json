@@ -1,0 +1,166 @@
+{
+ "end": 163.98,
+ "cues": [
+  {
+   "i": 0,
+   "ch": "ouverture",
+   "text": "La foi. L'innovation. L'entrepreneuriat.",
+   "start": 1.6,
+   "end": 4.8
+  },
+  {
+   "i": 1,
+   "ch": "ouverture",
+   "text": "Voici la nouvelle plateforme du REJCC, le Réseau Entrepreneurial des Jeunes Chrétiens Catholiques.",
+   "start": 5.4,
+   "end": 10.82
+  },
+  {
+   "i": 2,
+   "ch": "interfaces",
+   "text": "Une seule plateforme, trois interfaces.",
+   "start": 11.82,
+   "end": 14.53
+  },
+  {
+   "i": 3,
+   "ch": "interfaces",
+   "text": "Le site public, pour découvrir le réseau. L'espace membre, sur ordinateur et en application mobile. Et le back-office, pour l'administrer.",
+   "start": 14.93,
+   "end": 24.89
+  },
+  {
+   "i": 4,
+   "ch": "site",
+   "text": "Tout commence sur le site. Dès l'accueil, le message est clair : ensemble, pour servir.",
+   "start": 25.89,
+   "end": 31.92
+  },
+  {
+   "i": 5,
+   "ch": "site",
+   "text": "Notre mission, nos cinq valeurs, et les témoignages CathoImpact, qui racontent le parcours de nos membres pour inspirer d'autres jeunes.",
+   "start": 32.42,
+   "end": 40.28
+  },
+  {
+   "i": 6,
+   "ch": "site",
+   "text": "Agenda des événements, actualités, projets, offres d'emploi : le réseau vit au grand jour. Et chacun peut vérifier en ligne un certificat délivré par le REJCC.",
+   "start": 40.78,
+   "end": 50.8
+  },
+  {
+   "i": 7,
+   "ch": "adhesion",
+   "text": "Pour nous rejoindre, un clic sur Adhérer.",
+   "start": 51.8,
+   "end": 54.0
+  },
+  {
+   "i": 8,
+   "ch": "adhesion",
+   "text": "Le formulaire vous guide en huit étapes : votre identité, votre diocèse et votre paroisse, votre profil, vos compétences, votre activité et vos attentes.",
+   "start": 54.4,
+   "end": 64.89
+  },
+  {
+   "i": 9,
+   "ch": "adhesion",
+   "text": "Vous relisez le récapitulatif, acceptez la charte du membre, et envoyez votre demande.",
+   "start": 65.29,
+   "end": 70.79
+  },
+  {
+   "i": 10,
+   "ch": "adhesion",
+   "text": "Vous suivez son avancement à tout moment, avec votre adresse e-mail.",
+   "start": 71.19,
+   "end": 74.92
+  },
+  {
+   "i": 11,
+   "ch": "adhesion",
+   "text": "Le Bureau exécutif étudie chaque candidature. Une fois acceptée, votre espace membre est créé, et un e-mail de bienvenue vous invite à vous connecter.",
+   "start": 75.52,
+   "end": 84.71
+  },
+  {
+   "i": 12,
+   "ch": "adhesion",
+   "text": "Pour profiter de tout le réseau, l'abonnement annuel est de dix mille francs CFA, payable par Mobile Money ou par carte bancaire.",
+   "start": 85.31,
+   "end": 92.92
+  },
+  {
+   "i": 13,
+   "ch": "membre",
+   "text": "Bienvenue dans votre espace membre. Le tableau de bord réunit l'essentiel : vos formations, vos événements et vos prochaines actions.",
+   "start": 93.92,
+   "end": 102.26
+  },
+  {
+   "i": 14,
+   "ch": "membre",
+   "text": "Votre carte de membre numérique, avec son QR code, se présente en un geste. Elle s'imprime, ou s'enregistre sur votre téléphone.",
+   "start": 102.86,
+   "end": 111.67
+  },
+  {
+   "i": 15,
+   "ch": "membre",
+   "text": "L'annuaire et les groupes sectoriels vous mettent en relation avec les autres membres, et la messagerie vous permet d'échanger directement.",
+   "start": 112.27,
+   "end": 118.96
+  },
+  {
+   "i": 16,
+   "ch": "membre",
+   "text": "Formations en ligne, parcours guidés, certificats vérifiables, mentorat avec des entrepreneurs expérimentés : chacun progresse à son rythme.",
+   "start": 119.56,
+   "end": 128.58
+  },
+  {
+   "i": 17,
+   "ch": "membre",
+   "text": "Événements, projets, emplois et stages, marketplace : les opportunités du réseau sont à portée de main.",
+   "start": 129.18,
+   "end": 135.99
+  },
+  {
+   "i": 18,
+   "ch": "membre",
+   "text": "Et sur votre téléphone, l'espace membre s'installe comme une application, avec ses notifications.",
+   "start": 136.59,
+   "end": 142.45
+  },
+  {
+   "i": 19,
+   "ch": "backoffice",
+   "text": "En coulisses, le back-office permet à l'équipe du REJCC de valider les adhésions, de publier les contenus et de suivre la vie du réseau.",
+   "start": 143.45,
+   "end": 151.03
+  },
+  {
+   "i": 20,
+   "ch": "signature",
+   "text": "Le REJCC : un réseau, des talents, une même foi.",
+   "start": 152.23,
+   "end": 155.44
+  },
+  {
+   "i": 21,
+   "ch": "signature",
+   "text": "Ensemble, pour l'excellence.",
+   "start": 155.84,
+   "end": 157.83
+  },
+  {
+   "i": 22,
+   "ch": "signature",
+   "text": "Rejoignez-nous sur rejcc.site",
+   "start": 158.43,
+   "end": 160.78
+  }
+ ]
+}

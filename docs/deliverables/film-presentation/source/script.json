@@ -1,0 +1,35 @@
+{
+  "titre": "La plateforme REJCC — film de présentation (conférence de presse)",
+  "note": "text = texte affiché (sous-titres) ; say = texte prononcé par la voix de synthèse (graphie phonétique). gap = silence après la phrase, en secondes.",
+  "cues": [
+    {"ch": "ouverture", "text": "La foi. L'innovation. L'entrepreneuriat.", "say": "La foi. [[slnc 250]] L'innovation. [[slnc 250]] L'entrepreneuriat.", "lead": 1.6, "gap": 0.6},
+    {"ch": "ouverture", "text": "Voici la nouvelle plateforme du REJCC, le Réseau Entrepreneurial des Jeunes Chrétiens Catholiques.", "say": "Voici la nouvelle plateforme du Rèje, [[slnc 150]] le Réseau Entrepreneurial des Jeunes Chrétiens Catholiques.", "gap": 1.0},
+
+    {"ch": "interfaces", "text": "Une seule plateforme, trois interfaces.", "say": "Une seule plateforme, [[slnc 120]] trois interfaces.", "gap": 0.4},
+    {"ch": "interfaces", "text": "Le site public, pour découvrir le réseau. L'espace membre, sur ordinateur et en application mobile. Et le back-office, pour l'administrer.", "say": "Le site public, pour découvrir le réseau. [[slnc 250]] L'espace membre, sur ordinateur et en application mobile. [[slnc 250]] Et le back-office, pour l'administrer.", "gap": 1.0},
+
+    {"ch": "site", "text": "Tout commence sur le site. Dès l'accueil, le message est clair : ensemble, pour servir.", "say": "Tout commence sur le site. [[slnc 200]] Dès l'accueil, le message est clair : [[slnc 150]] ensemble, pour servir.", "gap": 0.5},
+    {"ch": "site", "text": "Notre mission, nos cinq valeurs, et les témoignages CathoImpact, qui racontent le parcours de nos membres pour inspirer d'autres jeunes.", "say": "Notre mission, nos cinq valeurs, [[slnc 120]] et les témoignages Catho-Impacte, qui racontent le parcours de nos membres pour inspirer d'autres jeunes.", "gap": 0.5},
+    {"ch": "site", "text": "Agenda des événements, actualités, projets, offres d'emploi : le réseau vit au grand jour. Et chacun peut vérifier en ligne un certificat délivré par le REJCC.", "say": "Agenda des évènements, actualités, projets, offres d'emploi : [[slnc 120]] le réseau vit au grand jour. [[slnc 250]] Et chacun peut vérifier en ligne un certificat délivré par le Rèje.", "gap": 1.0},
+
+    {"ch": "adhesion", "text": "Pour nous rejoindre, un clic sur Adhérer.", "say": "Pour nous rejoindre, [[slnc 100]] un clic sur Adhérer.", "gap": 0.4},
+    {"ch": "adhesion", "text": "Le formulaire vous guide en huit étapes : votre identité, votre diocèse et votre paroisse, votre profil, vos compétences, votre activité et vos attentes.", "say": "Le formulaire vous guide en huit étapes : [[slnc 150]] votre identité, votre diocèse et votre paroisse, votre profil, vos compétences, votre activité, [[slnc 80]] et vos attentes.", "gap": 0.4},
+    {"ch": "adhesion", "text": "Vous relisez le récapitulatif, acceptez la charte du membre, et envoyez votre demande.", "say": "Vous relisez le récapitulatif, acceptez la charte du membre, [[slnc 80]] et envoyez votre demande.", "gap": 0.4},
+    {"ch": "adhesion", "text": "Vous suivez son avancement à tout moment, avec votre adresse e-mail.", "say": "Vous suivez son avancement à tout moment, avec votre adresse i-mèl.", "gap": 0.6},
+    {"ch": "adhesion", "text": "Le Bureau exécutif étudie chaque candidature. Une fois acceptée, votre espace membre est créé, et un e-mail de bienvenue vous invite à vous connecter.", "say": "Le Bureau exécutif étudie chaque candidature. [[slnc 200]] Une fois acceptée, votre espace membre est créé, [[slnc 80]] et un i-mèl de bienvenue vous invite à vous connecter.", "gap": 0.6},
+    {"ch": "adhesion", "text": "Pour profiter de tout le réseau, l'abonnement annuel est de dix mille francs CFA, payable par Mobile Money ou par carte bancaire.", "say": "Pour profiter de tout le réseau, l'abonnement annuel est de dix mille francs C F A, [[slnc 100]] payable par Mobile Moni, ou par carte bancaire.", "gap": 1.0},
+
+    {"ch": "membre", "text": "Bienvenue dans votre espace membre. Le tableau de bord réunit l'essentiel : vos formations, vos événements et vos prochaines actions.", "say": "Bienvenue dans votre espace membre. [[slnc 200]] Le tableau de bord réunit l'essentiel : [[slnc 100]] vos formations, vos évènements, et vos prochaines actions.", "gap": 0.6},
+    {"ch": "membre", "text": "Votre carte de membre numérique, avec son QR code, se présente en un geste. Elle s'imprime, ou s'enregistre sur votre téléphone.", "say": "Votre carte de membre numérique, avec son Q R code, se présente en un geste. [[slnc 200]] Elle s'imprime, ou s'enregistre sur votre téléphone.", "gap": 0.6},
+    {"ch": "membre", "text": "L'annuaire et les groupes sectoriels vous mettent en relation avec les autres membres, et la messagerie vous permet d'échanger directement.", "say": "L'annuaire et les groupes sectoriels vous mettent en relation avec les autres membres, [[slnc 120]] et la messagerie vous permet d'échanger directement.", "gap": 0.6},
+    {"ch": "membre", "text": "Formations en ligne, parcours guidés, certificats vérifiables, mentorat avec des entrepreneurs expérimentés : chacun progresse à son rythme.", "say": "Formations en ligne, parcours guidés, certificats vérifiables, [[slnc 80]] mentorat avec des entrepreneurs expérimentés : [[slnc 150]] chacun progresse à son rythme.", "gap": 0.6},
+    {"ch": "membre", "text": "Événements, projets, emplois et stages, marketplace : les opportunités du réseau sont à portée de main.", "say": "Évènements, projets, emplois et stages, markète-plèsse : [[slnc 150]] les opportunités du réseau sont à portée de main.", "gap": 0.6},
+    {"ch": "membre", "text": "Et sur votre téléphone, l'espace membre s'installe comme une application, avec ses notifications.", "say": "Et sur votre téléphone, l'espace membre s'installe comme une application, [[slnc 80]] avec ses notifications.", "gap": 1.0},
+
+    {"ch": "backoffice", "text": "En coulisses, le back-office permet à l'équipe du REJCC de valider les adhésions, de publier les contenus et de suivre la vie du réseau.", "say": "En coulisses, le back-office permet à l'équipe du Rèje de valider les adhésions, [[slnc 80]] de publier les contenus, [[slnc 80]] et de suivre la vie du réseau.", "gap": 1.2},
+
+    {"ch": "signature", "text": "Le REJCC : un réseau, des talents, une même foi.", "say": "Le Rèje : [[slnc 150]] un réseau, des talents, une même foi.", "gap": 0.4},
+    {"ch": "signature", "text": "Ensemble, pour l'excellence.", "say": "Ensemble, [[slnc 100]] pour l'excellence.", "gap": 0.6},
+    {"ch": "signature", "text": "Rejoignez-nous sur rejcc.site", "say": "Rejoignez-nous, sur Rèje point site.", "gap": 3.2}
+  ]
+}

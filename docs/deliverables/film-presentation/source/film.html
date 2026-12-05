@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>REJCC — La plateforme (film de présentation)</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 500; src: url('fonts/manrope-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 700; src: url('fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 800; src: url('fonts/manrope-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Caslon'; src: url('fonts/libre-caslon-display-latin-400-normal.woff2') format('woff2'); }
+  :root { --navy:#031d59; --navy2:#0a2c6e; --azure:#4f6fbf; --red:#ac0100; --cloud:#f4f6f8; --cream:#f3efe8; --ink:#1d2946; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--navy); font-family: 'Manrope', sans-serif; color: #fff; }
+  .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+  .bg-navy { background: radial-gradient(120% 90% at 78% 30%, #0b2f78 0%, var(--navy) 58%, #021440 100%); }
+  .bg-cloud { background: linear-gradient(160deg, #f7f8fb 0%, #eceff5 100%); color: var(--navy); }
+  .abs { position: absolute; }
+  .anton { font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: .96; letter-spacing: .005em; }
+  .caslon { font-family: 'Caslon', serif; text-transform: none; font-weight: 400; letter-spacing: 0; }
+  .red { color: var(--red); } .azure { color: #8fa8e8; }
+  .mask { display: block; overflow: hidden; padding-top: .12em; margin-top: -.12em; padding-bottom: .1em; margin-bottom: -.1em; }
+  .mask > span { display: block; will-change: transform; }
+  .kicker { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 19px; letter-spacing: .28em; text-transform: uppercase; }
+  .kicker i { display: block; width: 52px; height: 2px; background: var(--red); transform-origin: left; }
+  .body { font-weight: 500; font-size: 27px; line-height: 1.5; }
+
+  /* Fenêtre de navigateur */
+  .browser { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; transform-origin: 50% 60%;
+             box-shadow: 0 60px 120px -40px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.08); }
+  .browser .bar { height: 40px; background: #e9edf4; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .browser .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .browser .bar i:nth-child(1){background:#ff5f57} .browser .bar i:nth-child(2){background:#febc2e} .browser .bar i:nth-child(3){background:#28c840}
+  .browser .bar .url { margin-left: 18px; flex: 1; max-width: 520px; height: 24px; border-radius: 8px; background: #fff; color: #5b6784;
+                       font-size: 14px; font-weight: 700; display: flex; align-items: center; padding: 0 12px; gap: 8px; }
+  .browser .view { position: relative; overflow: hidden; background: #fff; }
+  .browser .view img { position: absolute; left: 0; top: 0; width: 100%; display: block; transform-origin: 0 0; }
+  /* Téléphone */
+  .phone { position: absolute; padding: 12px; border-radius: 52px; background: #0a0e18; transform-origin: 50% 60%;
+           box-shadow: 0 60px 110px -40px rgba(0,0,0,.65), inset 0 0 0 2px #2b3348; }
+  .phone .view { position: relative; overflow: hidden; border-radius: 40px; background: #fff; }
+  .phone .view img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+  .phone .island { position: absolute; top: 22px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 16px; background: #000; z-index: 3; }
+
+  .tag { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 22px;
+         background: #fff; color: var(--navy); box-shadow: 0 22px 40px -22px rgba(0,0,0,.6); white-space: nowrap; }
+  .tag.red { background: var(--red); color: #fff; }
+  .tag.navy { background: var(--navy); color: #fff; }
+  .num { font-family: 'Anton'; font-size: 22px; color: var(--red); }
+  .list .it { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 26px; height: 52px; color: rgba(255,255,255,.35); }
+  .list .it b { width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font-size: 15px; flex: none; }
+  .list .it.on { color: #fff; } .list .it.on b { background: var(--red); border-color: var(--red); }
+  .list .it.done { color: rgba(255,255,255,.7); } .list .it.done b { background: rgba(255,255,255,.18); border-color: transparent; }
+
+  #hud { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+  #hud .brand { position: absolute; left: 56px; top: 44px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 15px; letter-spacing: .26em; text-transform: uppercase; }
+  #hud .brand img { height: 34px; }
+  #hud .chap { position: absolute; right: 56px; top: 46px; display: flex; gap: 22px; font-weight: 800; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
+  #hud .chap span { opacity: .35; transition: none; } #hud .chap span.on { opacity: 1; }
+  #hud .chap span.on::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: 2px; }
+  #hud .bar { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: var(--red); transform-origin: left; }
+  #cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; z-index: 60; visibility: hidden; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+  #ripple { position: absolute; z-index: 59; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border: 4px solid var(--red); visibility: hidden; }
+  .toast { position: absolute; width: 330px; padding: 14px 16px; border-radius: 22px; background: rgba(250,250,252,.96); color: var(--ink);
+           box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.35; }
+  .toast img { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); padding: 5px; flex: none; }
+  .mail { position: absolute; width: 640px; border-radius: 22px; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 50px 100px -40px rgba(0,0,0,.6); }
+  .mail .hd { background: var(--navy); padding: 28px 34px; display: flex; align-items: center; gap: 18px; color: #fff; }
+  .mail .hd img { height: 54px; }
+  .mail .bd { padding: 30px 34px 34px; font-size: 21px; line-height: 1.55; }
+  .mail .bd h3 { font-size: 30px; color: var(--navy); margin-bottom: 12px; font-weight: 800; }
+  .mail .btn { display: inline-block; margin-top: 20px; padding: 14px 26px; border-radius: 12px; background: var(--red); color: #fff; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="cues.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
