@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Validator;
 
 class MembershipApplicationController extends Controller
 {
+    /** Tranche d'âge des candidats mineurs (16 à 17 ans, avec autorisation du représentant légal). */
+    public const TRANCHE_MINEURS = 'Moins de 18 ans';
+
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -44,8 +47,26 @@ class MembershipApplicationController extends Controller
             'defi_principal' => 'required|string',
             'revenu_mensuel' => 'required|string',
             'accepte_conditions' => 'accepted',
+            // Charte du membre : consentements distincts, chacun accepté ou refusé.
+            'consentement_repertoire' => 'required|boolean',
+            'consentement_communications' => 'required|boolean',
+            // Candidats de 16 à 17 ans : représentant légal (autorisation écrite remise ensuite).
+            'representant_legal' => 'exclude_unless:tranche_age,'.self::TRANCHE_MINEURS.'|required|array',
+            'representant_legal.nom' => 'exclude_unless:tranche_age,'.self::TRANCHE_MINEURS.'|required|string|min:3|max:150',
+            'representant_legal.qualite' => 'exclude_unless:tranche_age,'.self::TRANCHE_MINEURS.'|required|in:Père,Mère,Tuteur,Autre',
+            'representant_legal.telephone' => 'exclude_unless:tranche_age,'.self::TRANCHE_MINEURS.'|required|string|min:8|max:20',
+            'representant_legal.seize_ans_revolus' => 'exclude_unless:tranche_age,'.self::TRANCHE_MINEURS.'|accepted',
+            'representant_legal.autorise' => 'exclude_unless:tranche_age,'.self::TRANCHE_MINEURS.'|accepted',
         ], [
             'accepte_conditions.accepted' => 'Acceptez les conditions générales d\'utilisation, la politique de confidentialité et la charte du membre pour envoyer votre demande.',
+            'consentement_repertoire.required' => 'Indiquez si vous acceptez ou non de figurer au répertoire des membres.',
+            'consentement_communications.required' => 'Indiquez si vous acceptez ou non de recevoir les communications du réseau.',
+            'representant_legal.required' => 'Indiquez le nom et les prénoms de votre représentant légal.',
+            'representant_legal.nom.required' => 'Indiquez le nom et les prénoms de votre représentant légal.',
+            'representant_legal.qualite.required' => 'Indiquez la qualité de votre représentant légal (père, mère, tuteur…).',
+            'representant_legal.telephone.required' => 'Indiquez le téléphone de votre représentant légal.',
+            'representant_legal.seize_ans_revolus.accepted' => "L'adhésion est ouverte à partir de seize ans révolus.",
+            'representant_legal.autorise.accepted' => "L'adhésion d'un candidat mineur demande l'autorisation de son représentant légal.",
         ]);
 
         if ($validator->fails()) {
@@ -92,6 +113,14 @@ class MembershipApplicationController extends Controller
             // Preuve du consentement : date et versions des documents acceptés.
             'conditions_acceptees_at' => now(),
             'versions_acceptees' => \App\Models\LegalPage::versionsEnVigueur(),
+            'consentement_repertoire' => (bool) $validated['consentement_repertoire'],
+            'consentement_communications' => (bool) $validated['consentement_communications'],
+            'representant_legal' => isset($validated['representant_legal']) ? [
+                'nom' => $validated['representant_legal']['nom'],
+                'qualite' => $validated['representant_legal']['qualite'],
+                'telephone' => $validated['representant_legal']['telephone'],
+                'autorise_repertoire' => (bool) $validated['consentement_repertoire'],
+            ] : null,
         ]);
 
         Mailer::send($application->email, new CandidatureRecue($application));
@@ -168,6 +197,11 @@ class MembershipApplicationController extends Controller
             'role' => 'member',
             'conditions_acceptees_at' => $application->conditions_acceptees_at,
             'versions_acceptees' => $application->versions_acceptees,
+            // Choix faits à l'adhésion (charte du membre) ; anciennes candidatures : réglages par défaut.
+            'preferences' => array_filter([
+                'apparaitre_annuaire' => $application->consentement_repertoire,
+                'newsletter' => $application->consentement_communications,
+            ], fn ($v) => $v !== null),
         ]);
 
         // La candidature stocke déjà le mot de passe hashé choisi par le candidat :

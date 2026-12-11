@@ -35,6 +35,9 @@ class MembershipApplication extends Model
         'revenu_mensuel',
         'conditions_acceptees_at',
         'versions_acceptees',
+        'consentement_repertoire',
+        'consentement_communications',
+        'representant_legal',
         'traite',
         'statut',
         'user_id',
@@ -55,6 +58,9 @@ class MembershipApplication extends Model
         'password' => 'hashed',
         'conditions_acceptees_at' => 'datetime',
         'versions_acceptees' => 'array',
+        'consentement_repertoire' => 'boolean',
+        'consentement_communications' => 'boolean',
+        'representant_legal' => 'array',
     ];
 
     public function user(): BelongsTo

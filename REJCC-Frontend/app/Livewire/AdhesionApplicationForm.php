@@ -82,6 +82,24 @@ class AdhesionApplicationForm extends Component
     /** Acceptation des CGU, de la politique de confidentialité et de la charte. */
     public bool $accepte_conditions = false;
 
+    // Charte du membre : consentements distincts (« oui » ou « non »).
+    public string $consentement_repertoire = '';
+
+    public string $consentement_communications = '';
+
+    // Candidats de 16 à 17 ans : représentant légal.
+    public const TRANCHE_MINEURS = 'Moins de 18 ans';
+
+    public string $rep_nom = '';
+
+    public string $rep_qualite = '';
+
+    public string $rep_telephone = '';
+
+    public bool $rep_seize_ans = false;
+
+    public bool $rep_autorise = false;
+
     public function select(string $field, string $value): void
     {
         $this->{$field} = $value;
@@ -99,8 +117,14 @@ class AdhesionApplicationForm extends Component
     public function next(): void
     {
         if ($this->step === 7) {
-            $this->validate(['accepte_conditions' => 'accepted'], [
+            $this->validate([
+                'accepte_conditions' => 'accepted',
+                'consentement_repertoire' => 'required|in:oui,non',
+                'consentement_communications' => 'required|in:oui,non',
+            ], [
                 'accepte_conditions.accepted' => 'Cochez la case pour accepter les conditions avant d\'envoyer votre demande.',
+                'consentement_repertoire.required' => 'Répondez oui ou non pour le répertoire des membres.',
+                'consentement_communications.required' => 'Répondez oui ou non pour les communications du réseau.',
             ]);
             $this->submit();
 
@@ -113,7 +137,13 @@ class AdhesionApplicationForm extends Component
         // inexistante (MissingRulesException → erreur 500) : on l'évite.
         $rules = $this->rulesFor($this->step);
         if ($rules !== []) {
-            $this->validate($rules);
+            $this->validate($rules, [
+                'rep_nom.required' => 'Indiquez le nom et les prénoms de votre représentant légal.',
+                'rep_qualite.required' => 'Indiquez sa qualité (père, mère, tuteur…).',
+                'rep_telephone.required' => 'Indiquez son téléphone.',
+                'rep_seize_ans.accepted' => "L'adhésion est ouverte à partir de seize ans révolus.",
+                'rep_autorise.accepted' => "L'adhésion d'un mineur demande l'autorisation de son représentant légal.",
+            ]);
         }
 
         // « Nom et prénoms » saisi en un seul champ : on le scinde (premier mot
@@ -184,6 +214,12 @@ class AdhesionApplicationForm extends Component
             'defi_principal' => $this->defi_principal,
             'revenu_mensuel' => $this->revenu_mensuel,
             'accepte_conditions' => $this->accepte_conditions,
+            'consentement_repertoire' => $this->consentement_repertoire === 'oui',
+            'consentement_communications' => $this->consentement_communications === 'oui',
+            'representant_legal' => $this->estMineur() ? [
+                'nom' => $this->rep_nom, 'qualite' => $this->rep_qualite, 'telephone' => $this->rep_telephone,
+                'seize_ans_revolus' => $this->rep_seize_ans, 'autorise' => $this->rep_autorise,
+            ] : null,
         ]);
 
         if (! ($result['ok'] ?? false)) {
@@ -202,6 +238,11 @@ class AdhesionApplicationForm extends Component
         $this->status = 'success';
     }
 
+    public function estMineur(): bool
+    {
+        return $this->tranche_age === self::TRANCHE_MINEURS;
+    }
+
     public function restart(): void
     {
         $this->reset();
@@ -218,7 +259,13 @@ class AdhesionApplicationForm extends Component
                 'email' => 'required|email|max:150',
                 'ville' => 'required|string|max:80',
                 'password' => 'required|string|min:8|confirmed',
-            ],
+            ] + ($this->estMineur() ? [
+                'rep_nom' => 'required|string|min:3|max:150',
+                'rep_qualite' => 'required|in:Père,Mère,Tuteur,Autre',
+                'rep_telephone' => 'required|string|min:8|max:20',
+                'rep_seize_ans' => 'accepted',
+                'rep_autorise' => 'accepted',
+            ] : []),
             1 => [
                 'diocese' => 'required|string',
                 'paroisse' => 'required|string',

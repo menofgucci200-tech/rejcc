@@ -58,7 +58,7 @@
 
                     <div class="mb-4 flex flex-col gap-1.5">
                         <label for="ma-age" class="text-[13px] font-bold text-brand">Tranche d'âge *</label>
-                        <select wire:model="tranche_age" id="ma-age" class="rounded-[9px] border border-brand/15 bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-azure">
+                        <select wire:model.live="tranche_age" id="ma-age" class="rounded-[9px] border border-brand/15 bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-azure">
                             <option value="">Sélectionnez…</option>
                             @foreach ($tranchesAge as $option)
                                 <option value="{{ $option }}">{{ $option }}</option>
@@ -66,6 +66,45 @@
                         </select>
                         @error('tranche_age') <span class="text-xs font-medium text-accent">{{ $message }}</span> @enderror
                     </div>
+
+                    @if ($this->estMineur())
+                        <div data-test="representant-legal" class="mb-4 rounded-[12px] border border-azure/20 bg-azure/[.04] p-4">
+                            <p class="text-[13px] font-bold text-brand">Votre représentant légal</p>
+                            <p class="mt-1 mb-3 text-[12px] leading-relaxed text-[#5B677A]">L'adhésion est ouverte dès <strong>seize ans révolus</strong>. Avant dix-huit ans, elle demande l'autorisation écrite de votre représentant légal (article 8 des statuts) : le REJCC vous remettra le formulaire à faire signer.</p>
+                            <div class="mb-3 flex flex-col gap-1.5">
+                                <label for="ma-rep-nom" class="text-[12.5px] font-bold text-brand">Nom et prénoms du représentant *</label>
+                                <input wire:model="rep_nom" id="ma-rep-nom" type="text" class="rounded-[9px] border border-brand/15 bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-azure" />
+                                @error('rep_nom') <span class="text-xs font-medium text-accent">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="mb-3 grid gap-3 sm:grid-cols-2">
+                                <div class="flex flex-col gap-1.5">
+                                    <label for="ma-rep-qualite" class="text-[12.5px] font-bold text-brand">Qualité *</label>
+                                    <select wire:model="rep_qualite" id="ma-rep-qualite" class="rounded-[9px] border border-brand/15 bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-azure">
+                                        <option value="">Sélectionnez…</option>
+                                        @foreach (['Père', 'Mère', 'Tuteur', 'Autre'] as $q)
+                                            <option value="{{ $q }}">{{ $q }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('rep_qualite') <span class="text-xs font-medium text-accent">{{ $message }}</span> @enderror
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label for="ma-rep-tel" class="text-[12.5px] font-bold text-brand">Téléphone *</label>
+                                    <input wire:model="rep_telephone" id="ma-rep-tel" type="tel" class="rounded-[9px] border border-brand/15 bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-azure" />
+                                    @error('rep_telephone') <span class="text-xs font-medium text-accent">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <label class="mb-2 flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-relaxed text-ink">
+                                <input type="checkbox" wire:model="rep_seize_ans" class="mt-0.5 size-4 shrink-0 rounded border-brand/30 text-accent">
+                                <span>J'ai seize ans révolus.</span>
+                            </label>
+                            @error('rep_seize_ans') <p class="mb-2 text-xs font-medium text-accent">{{ $message }}</p> @enderror
+                            <label class="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-relaxed text-ink">
+                                <input type="checkbox" wire:model="rep_autorise" class="mt-0.5 size-4 shrink-0 rounded border-brand/30 text-accent">
+                                <span>Mon représentant légal autorise mon adhésion et signera l'autorisation écrite.</span>
+                            </label>
+                            @error('rep_autorise') <p class="mt-2 text-xs font-medium text-accent">{{ $message }}</p> @enderror
+                        </div>
+                    @endif
 
                     <div class="mb-4 flex flex-col gap-1.5">
                         <label for="ma-whatsapp" class="text-[13px] font-bold text-brand">Téléphone *</label>
@@ -303,9 +342,27 @@
                             la <a href="{{ url('/politique-de-confidentialite') }}" target="_blank" rel="noopener" class="font-semibold text-azure underline">politique de confidentialité</a>
                             et la <a href="{{ url('/charte-du-membre') }}" target="_blank" rel="noopener" class="font-semibold text-azure underline">charte du membre</a>
                             du REJCC — Réseau Entrepreneurial des Jeunes Chrétiens Catholiques.
+                            Je consens expressément au traitement de mes données, y compris mon appartenance confessionnelle, aux seules fins de gestion de mon adhésion, d'animation du réseau et d'organisation de ses activités.
+                            Je reconnais avoir pris connaissance des statuts, du règlement intérieur et de son échelle des sanctions, et je certifie l'exactitude des informations communiquées.
                         </span>
                     </label>
                     @error('accepte_conditions') <p data-test="erreur-consentement" class="mt-2 text-xs font-medium text-accent">{{ $message }}</p> @enderror
+
+                    @foreach ([
+                        ['consentement_repertoire', 'Répertoire des membres', 'J’accepte que mes données professionnelles (nom, activité, secteur, coordonnées professionnelles) figurent au répertoire des membres. Facultatif, distinct de l’adhésion, modifiable à tout moment depuis mon espace membre.'],
+                        ['consentement_communications', 'Communications du réseau', 'J’accepte de recevoir les communications, invitations et lettres d’information du réseau. Modifiable à tout moment.'],
+                    ] as [$champ, $titre, $texte])
+                        <div data-test="{{ $champ }}" class="mt-3 rounded-[12px] border p-4 {{ $errors->has($champ) ? 'border-accent/40 bg-accent/[.03]' : 'border-brand/10 bg-cloud/50' }}">
+                            <p class="text-[12.5px] font-bold text-brand">{{ $titre }} *</p>
+                            <p class="mt-1 text-[12.5px] leading-relaxed text-ink">{{ $texte }}</p>
+                            <div class="mt-2.5 flex gap-2">
+                                @foreach (['oui' => 'Oui', 'non' => 'Non'] as $valeur => $libelle)
+                                    <x-ui.chip wire:click="select('{{ $champ }}', '{{ $valeur }}')" :active="$this->{$champ} === $valeur" class="min-w-20 justify-center">{{ $libelle }}</x-ui.chip>
+                                @endforeach
+                            </div>
+                            @error($champ) <p class="mt-2 text-xs font-medium text-accent">{{ $message }}</p> @enderror
+                        </div>
+                    @endforeach
                     @error('email') <p class="mt-4 text-xs font-medium text-accent">{{ $message }}</p> @enderror
                     @error('revenu_mensuel') <p class="mt-4 text-xs font-medium text-accent">{{ $message }}</p> @enderror
                 @endif

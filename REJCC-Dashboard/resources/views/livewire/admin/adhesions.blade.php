@@ -84,6 +84,11 @@
                             'Conditions acceptées' => ($c->conditions_acceptees_at ?? null)
                                 ? 'Le '.\Carbon\Carbon::parse($c->conditions_acceptees_at)->translatedFormat('j F Y à H\hi').' — '.collect((array) ($c->versions_acceptees ?? []))->map(fn ($v, $k) => \App\Support\Content\LegalPages::LIBELLES_COURTS[$k].' '.($v ? 'v'.$v : '(non publiée)'))->join(', ')
                                 : 'Non recueillies (demande antérieure)',
+                            'Répertoire des membres' => isset($c->consentement_repertoire) ? ($c->consentement_repertoire ? 'Accepte d’y figurer' : 'Refuse d’y figurer') : null,
+                            'Communications du réseau' => isset($c->consentement_communications) ? ($c->consentement_communications ? 'Accepte de les recevoir' : 'Refuse de les recevoir') : null,
+                            'Représentant légal (mineur)' => ! empty($c->representant_legal)
+                                ? collect([$c->representant_legal['nom'] ?? null, $c->representant_legal['qualite'] ?? null, $c->representant_legal['telephone'] ?? null])->filter()->join(' · ').' — autorisation écrite et signée à recevoir avant d’accepter'
+                                : null,
                         ];
                     @endphp
                     <div class="panel-enter mb-3.5 grid grid-cols-1 gap-x-6 gap-y-2.5 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-2">

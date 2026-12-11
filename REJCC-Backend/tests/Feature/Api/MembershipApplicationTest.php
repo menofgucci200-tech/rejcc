@@ -53,7 +53,43 @@ class MembershipApplicationTest extends TestCase
             'defi_principal' => 'Financement',
             'revenu_mensuel' => 'Aucun revenu',
             'accepte_conditions' => true,
+            'consentement_repertoire' => true,
+            'consentement_communications' => true,
         ]);
+    }
+
+    public function test_les_consentements_de_la_charte_sont_distincts_et_repris_sur_le_compte(): void
+    {
+        Mail::fake();
+        $this->soumettre(['consentement_repertoire' => null])->assertStatus(422)
+            ->assertJsonPath('message', 'Indiquez si vous acceptez ou non de figurer au répertoire des membres.');
+
+        // Adhérer sans figurer au répertoire ni recevoir les communications.
+        $id = $this->soumettre(['consentement_repertoire' => false, 'consentement_communications' => false])->assertOk()->json('id');
+        $this->withToken($this->adminToken())->postJson("/api/admin/membership-applications/{$id}/accept")->assertOk();
+
+        $prefs = User::where('email', 'marie@example.com')->first()->preferencesEffectives();
+        $this->assertFalse($prefs['apparaitre_annuaire']);
+        $this->assertFalse($prefs['newsletter']);
+    }
+
+    public function test_un_candidat_mineur_doit_indiquer_son_representant_legal(): void
+    {
+        Mail::fake();
+        $mineur = ['tranche_age' => 'Moins de 18 ans', 'email' => 'jeune@example.com'];
+        $this->soumettre($mineur)->assertStatus(422)
+            ->assertJsonPath('message', 'Indiquez le nom et les prénoms de votre représentant légal.');
+        $representant = ['nom' => 'Paul Aka', 'qualite' => 'Père', 'telephone' => '0708091011', 'seize_ans_revolus' => true, 'autorise' => true];
+        $this->soumettre($mineur + ['representant_legal' => ['seize_ans_revolus' => false] + $representant])->assertStatus(422)
+            ->assertJsonPath('message', "L'adhésion est ouverte à partir de seize ans révolus.");
+
+        $id = $this->soumettre($mineur + ['representant_legal' => $representant, 'consentement_repertoire' => false])->assertOk()->json('id');
+        $this->assertSame(['nom' => 'Paul Aka', 'qualite' => 'Père', 'telephone' => '0708091011', 'autorise_repertoire' => false],
+            \App\Models\MembershipApplication::find($id)->representant_legal);
+
+        // Un majeur n'a pas à renseigner de représentant : rien n'est conservé.
+        $id = $this->soumettre(['representant_legal' => $representant])->assertOk()->json('id');
+        $this->assertNull(\App\Models\MembershipApplication::find($id)->representant_legal);
     }
 
     public function test_les_conditions_doivent_etre_acceptees_et_le_consentement_est_conserve(): void
