@@ -115,7 +115,7 @@
                 <div class="mt-5 rounded-xl border border-brand/10 bg-cloud/50 p-4">
                     <p class="mb-2 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#5B677A]">Aperçu Google</p>
                     <p class="truncate text-[15px] font-medium text-[#1a0dab]">{{ $seoTitle ?: $current['label'].' · REJCC' }}</p>
-                    <p class="text-[12px] text-[#006621]">rejcc.site{{ $current['path'] === '/' ? '' : $current['path'] }}</p>
+                    <p class="text-[12px] text-[#006621]">{{ \App\Support\Site::hote() }}{{ $current['path'] === '/' ? '' : $current['path'] }}</p>
                     <p class="line-clamp-2 text-[12.5px] leading-snug text-[#545454]">{{ $seoDescription ?: 'Description automatique de la page (générée à partir du contenu actuel).' }}</p>
                 </div>
             </section>

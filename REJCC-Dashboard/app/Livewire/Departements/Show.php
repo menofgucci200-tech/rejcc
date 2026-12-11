@@ -90,7 +90,7 @@ class Show extends Component
             'prenom' => $this->prenom, 'nom' => $this->nom, 'email' => $this->email, 'telephone' => $this->telephone,
             'password' => $this->motDePasse, 'role' => 'admin', 'bureau_departement' => $this->slug,
         ], Api::token());
-        $this->terminer($r, "Compte créé pour {$this->prenom} {$this->nom}. Transmettez-lui : dashboard.rejcc.site, {$this->email} et le mot de passe {$this->motDePasse}.");
+        $this->terminer($r, "Compte créé pour {$this->prenom} {$this->nom}. Transmettez-lui : ".(parse_url((string) config('app.url'), PHP_URL_HOST) ?: config('app.url')).", {$this->email} et le mot de passe {$this->motDePasse}.");
     }
 
     public function suspendre(int $userId, bool $actif): void

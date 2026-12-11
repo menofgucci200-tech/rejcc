@@ -18,7 +18,7 @@ class PlanDiffusion
 {
     /** Canaux de diffusion, dans l'ordre d'affichage. */
     public const CANAUX = [
-        'site' => ['label' => 'Site internet', 'detail' => 'rejcc.site : actualités, agenda, pages'],
+        'site' => ['label' => 'Site internet', 'detail' => 'le site : actualités, agenda, pages'],
         'reseaux' => ['label' => 'Réseaux sociaux', 'detail' => 'Facebook, LinkedIn, Instagram, TikTok, YouTube'],
         'whatsapp' => ['label' => 'WhatsApp', 'detail' => 'Groupes et chaîne WhatsApp du REJCC'],
         'email' => ['label' => 'E-mail', 'detail' => 'E-mail aux membres'],

@@ -46,7 +46,7 @@ class RecuPdf
         };
         $txt(40, 15, 'REJCC', 'manropexb', 15, [255, 255, 255], 'L', 0, 1.2);
         $txt(40, 22, 'Réseau Entrepreneurial des Jeunes Chrétiens Catholiques', 'manrope', 8.5, [190, 200, 225]);
-        $txt(40, 27, 'Abidjan, Côte d\'Ivoire · rejcc.site', 'manrope', 8.5, [190, 200, 225]);
+        $txt(40, 27, 'Abidjan, Côte d\'Ivoire · '.Domaine::hote(), 'manrope', 8.5, [190, 200, 225]);
         $txt(110, 15, 'REÇU DE PAIEMENT', 'anton', 20, [255, 255, 255], 'R', 82, 0.8);
         $txt(110, 26, 'N° '.$p->recu_numero, 'manropeb', 10, [255, 255, 255], 'R', 82);
         $txt(110, 32, 'Payé le '.$p->paye_at?->locale('fr')->isoFormat('D MMMM YYYY [à] HH:mm'), 'manrope', 8.5, [190, 200, 225], 'R', 82);
@@ -88,7 +88,7 @@ class RecuPdf
         $pdf->MultiCell(174, 0, 'Ce reçu atteste du paiement de la cotisation annuelle donnant accès aux services réservés aux membres abonnés (carte de membre officielle, annuaire, messagerie, Marketplace, projets). Il est généré par la plateforme du REJCC à la confirmation du paiement par CinetPay et ne nécessite pas de signature.', 0, 'L');
 
         $pdf->Rect(0, 282, 210, 15, 'F', [], [244, 246, 248]);
-        $txt(18, 287.5, 'REJCC · Réseau Entrepreneurial des Jeunes Chrétiens Catholiques · contact@rejcc.site', 'manrope', 7.5, self::GRIS);
+        $txt(18, 287.5, 'REJCC · Réseau Entrepreneurial des Jeunes Chrétiens Catholiques · '.Domaine::contact(), 'manrope', 7.5, self::GRIS);
         $txt(130, 287.5, 'Reçu n° '.$p->recu_numero, 'manropesb', 7.5, self::MARINE, 'R', 62);
 
         $pdf->SetProtection(['modify', 'copy', 'annot-forms', 'fill-forms', 'extract', 'assemble'], '', bin2hex(random_bytes(16)), 2);

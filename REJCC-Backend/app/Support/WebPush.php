@@ -81,7 +81,7 @@ class WebPush
         $corps = self::b64(json_encode([
             'aud' => $u['scheme'].'://'.$u['host'],
             'exp' => time() + 12 * 3600,
-            'sub' => 'mailto:'.(config('mail.admin_email') ?: config('mail.from.address') ?: 'contact@rejcc.site'),
+            'sub' => 'mailto:'.(config('mail.admin_email') ?: config('mail.from.address') ?: Domaine::contact()),
         ]));
         openssl_sign("{$entete}.{$corps}", $der, self::cles()['prive'], OPENSSL_ALGO_SHA256);
 

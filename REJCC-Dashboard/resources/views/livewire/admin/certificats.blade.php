@@ -12,7 +12,7 @@
             <div>
                 <h2 class="mb-1 text-[17px] font-bold text-brand">Certificats &amp; attestations</h2>
                 <div class="h-[3px] w-9 rounded bg-accent"></div>
-                <p class="mt-2 max-w-2xl text-xs text-[#5B677A]">Délivrés automatiquement par la plateforme et inscrits au registre officiel. Toute personne peut vérifier un certificat sur <a href="{{ \App\Support\Site::url('/verifier') }}" target="_blank" class="font-semibold text-azure hover:underline">rejcc.site/verifier</a>.</p>
+                <p class="mt-2 max-w-2xl text-xs text-[#5B677A]">Délivrés automatiquement par la plateforme et inscrits au registre officiel. Toute personne peut vérifier un certificat sur <a href="{{ \App\Support\Site::url('/verifier') }}" target="_blank" class="font-semibold text-azure hover:underline">{{ \App\Support\Site::hote() }}/verifier</a>.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('admin.certificats.apercu') }}" target="_blank" class="btn-tap rounded-[10px] border border-brand/15 bg-white px-4 py-2 text-xs font-bold text-brand hover:bg-cloud">Aperçu du modèle</a>

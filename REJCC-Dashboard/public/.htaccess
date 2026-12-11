@@ -5,9 +5,9 @@
 
     RewriteEngine On
 
-    # Le dashboard ne s'ouvre que sur dashboard.rejcc.site, jamais par
-    # rejcc.site/dashboard (son dossier est rangé dans celui du site).
-    RewriteCond %{HTTP_HOST} ^(www\.)?rejcc\.site$ [NC]
+    # Le dashboard ne s'ouvre que sur son sous-domaine (dashboard.…), jamais par
+    # rejcc.org/dashboard ou rejcc.site/dashboard (son dossier est rangé dans celui du site).
+    RewriteCond %{HTTP_HOST} ^(www\.)?rejcc\.(site|org)$ [NC]
     RewriteRule ^ - [R=404,L]
 
     # Handle Authorization Header

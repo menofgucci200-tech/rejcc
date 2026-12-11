@@ -15,12 +15,12 @@ class SiteConfig
             'mission' => SiteRemote::setting('identity.mission', "Connecter les jeunes entrepreneurs et porteurs de projets catholiques pour favoriser la co-création, le partage de ressources et le développement de solutions technologiques et commerciales durables."),
             'vision' => SiteRemote::setting('identity.vision', "Devenir le premier incubateur de talents et d'entreprises au service de l'Église et de la société en Côte d'Ivoire, en bâtissant une communauté solidaire, innovante et économiquement autonome."),
             'about' => SiteRemote::setting('identity.about', "Le REJCC est une communauté de jeunes entrepreneurs et porteurs de projets catholiques unis par la volonté de collaborer, d'innover et de bâtir des solutions durables au service du développement."),
-            'url' => 'https://rejcc.site',
+            'url' => rtrim((string) config('app.url'), '/'),
             'contact' => [
                 'city' => SiteRemote::setting('contact.city', 'Abidjan'),
                 'country' => "Côte d'Ivoire",
                 'address' => SiteRemote::setting('contact.address', "Abidjan, Côte d'Ivoire"),
-                'email' => SiteRemote::setting('contact.email', 'contact@rejcc.site'),
+                'email' => SiteRemote::setting('contact.email', config('app.contact_email')),
                 // Pas de numéro fictif : affiché seulement une fois renseigné dans les Réglages.
                 'phone' => SiteRemote::setting('contact.phone', ''),
             ],

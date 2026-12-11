@@ -339,7 +339,7 @@ class CertificatPdf
         $pdf->write2DBarcode($c->urlVerification(true), 'QRCODE,M', 139.6, 169.0, 17.8, 17.8, [
             'border' => false, 'padding' => 0, 'fgcolor' => self::MARINE, 'bgcolor' => false,
         ], 'N');
-        self::texte($pdf, 190.2, 'Vérifier : rejcc.site/verifier', 'manrope', 6.4, self::BLANC, 0.62, 0, 60);
+        self::texte($pdf, 190.2, 'Vérifier : '.Domaine::hote().'/verifier', 'manrope', 6.4, self::BLANC, 0.62, 0, 60);
         self::texte($pdf, 193.3, "L'authenticité se vérifie uniquement en ligne", 'manrope', 5.4, self::BLANC, 0.45, 0, 70);
     }
 

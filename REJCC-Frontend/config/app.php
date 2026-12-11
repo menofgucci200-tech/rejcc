@@ -55,6 +55,16 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
+    | Anciens domaines du site (ex. « rejcc.site,www.rejcc.site ») : toute visite
+    | y est redirigée en 301 vers la même page sur APP_URL. Le « www. » du domaine
+    | principal est toujours redirigé. Vide en local.
+    */
+    'domaines_rediriges' => array_values(array_filter(array_map('trim', explode(',', (string) env('DOMAINES_REDIRIGES', ''))))),
+
+    // Adresse de contact affichée par défaut (remplacée par le réglage « contact.email » du dashboard).
+    'contact_email' => env('CONTACT_EMAIL', 'contact@rejcc.site'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------

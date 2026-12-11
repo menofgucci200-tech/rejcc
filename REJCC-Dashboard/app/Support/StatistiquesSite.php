@@ -29,7 +29,7 @@ class StatistiquesSite
         'whatsapp' => 'WhatsApp', 'linkedin.com' => 'LinkedIn', 'linkedin' => 'LinkedIn', 'lnkd.in' => 'LinkedIn',
         'tiktok.com' => 'TikTok', 'tiktok' => 'TikTok', 'youtube.com' => 'YouTube', 'youtube' => 'YouTube',
         'instagram.com' => 'Instagram', 'instagram' => 'Instagram', 't.co' => 'X (Twitter)', 'bing.com' => 'Bing',
-        'email' => 'E-mail', 'annonces' => 'Annonces (Communauté)', 'dashboard.rejcc.site' => 'Dashboard',
+        'email' => 'E-mail', 'annonces' => 'Annonces (Communauté)', 'dashboard.rejcc.site' => 'Dashboard', 'dashboard.rejcc.org' => 'Dashboard',
     ];
 
     /** Libellés des pages connues du site. */

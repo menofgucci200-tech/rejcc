@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Laravel genere des URLs/redirections en http:// et casse la session.
         $middleware->trustProxies(at: '*');
 
+        // Ancien domaine (rejcc.site) et www. : redirection 301 vers APP_URL, avant tout le reste.
+        $middleware->prepend(\App\Http\Middleware\RedirigerVersDomainePrincipal::class);
+
         // Mesure d'audience anonyme, sans cookie (App\Support\Audience).
         $middleware->web(append: [\App\Http\Middleware\MesureAudience::class]);
     })

@@ -34,7 +34,7 @@
                     </label>
                     <label class="block md:col-span-2">
                         <span class="mb-1 block text-[11.5px] font-bold text-[#5B677A]">Adresse de destination</span>
-                        <input type="url" wire:model="cible" maxlength="2000" required placeholder="https://rejcc.site/evenements/…" class="w-full rounded-[10px] border border-brand/15 px-3 py-2 text-[13px] focus:border-brand focus:outline-none">
+                        <input type="url" wire:model="cible" maxlength="2000" required placeholder="{{ \App\Support\Site::url('evenements') }}/…" class="w-full rounded-[10px] border border-brand/15 px-3 py-2 text-[13px] focus:border-brand focus:outline-none">
                         <span class="mt-1 block text-[11px] text-[#5B677A]">Adresse complète en http:// ou https://. Vers une page du site, la provenance s'affiche aussi dans « Statistiques du site ».</span>
                     </label>
                     <label class="block md:col-span-2">

@@ -73,6 +73,7 @@
 
     <script>
     (() => {
+        const HOTE_SITE = @js(\App\Support\Site::hote());
         /*
          * Générateur de visuels du REJCC : rendu <canvas> 100 % navigateur.
          * Polices du site (Anton ≈ Impact, Manrope ≈ Avenir Next, Libre Caslon
@@ -98,7 +99,7 @@
                 ['date', 'Date', 'Samedi 22 novembre 2026'],
                 ['heure', 'Heure', '15 h 00'],
                 ['lieu', 'Lieu', 'Abidjan, Plateau'],
-                ['mention', 'Mention (inscription…)', 'Inscription sur rejcc.site'],
+                ['mention', 'Mention (inscription…)', 'Inscription sur ' + HOTE_SITE],
             ] },
             rappel: { nom: "Rappel « C'est demain ! »", champs: [
                 ['accroche', 'Accroche', "C'est demain !"],
@@ -128,7 +129,7 @@
                 ['surtitre', 'Surtitre', 'Annonce'],
                 ['titre', 'Titre', 'Les adhésions sont ouvertes', 'zone'],
                 ['texte', 'Texte', 'Rejoignez un réseau d’excellence pour entreprendre, grandir et réussir ensemble.', 'zone'],
-                ['action', 'Appel à l’action', 'rejcc.site/adhesion'],
+                ['action', 'Appel à l’action', HOTE_SITE + '/adhesion'],
             ] },
         };
 
@@ -386,7 +387,7 @@
                 const yPied = H - bas;
                 ctx.fillStyle = th.trait;
                 ctx.fillRect(M, yPied - 62, largeur, 2);
-                ligneSimple('rejcc.site', M, yPied, { poids: 700, taille: 26, famille: MANROPE, couleur: th.texte, lettres: 1 });
+                ligneSimple(HOTE_SITE, M, yPied, { poids: 700, taille: 26, famille: MANROPE, couleur: th.texte, lettres: 1 });
                 ligneSimple("Ensemble pour l'excellence.", W - M, yPied, { poids: 400, taille: 31, famille: CASLON, italique: true, couleur: th.texte, aligne: 'right' });
                 zoneBas = yPied - 62 - (carre ? 50 : 70);
 

@@ -53,7 +53,7 @@ class OutilsCommunication
     {
         $nom = 'Réseau Entrepreneurial des Jeunes Chrétiens Catholiques';
 
-        return [
+        $textes = [
             // ── Présentation ─────────────────────────────────────────────
             'presentation-courte' => ['presentation', 'Présentation courte', "Le REJCC ({$nom}) rassemble les jeunes entrepreneurs et porteurs de projets catholiques de Côte d'Ivoire qui veulent grandir, collaborer et réussir ensemble, en alliant foi, innovation et excellence entrepreneuriale. Ensemble pour l'excellence.", null],
             'presentation-longue' => ['presentation', 'Présentation longue', "Le {$nom} (REJCC) est une communauté de jeunes entrepreneurs et de porteurs de projets catholiques unis par la volonté de collaborer, d'innover et de bâtir des solutions durables au service du développement.\n\nSa mission : connecter les jeunes entrepreneurs et porteurs de projets catholiques pour favoriser la co-création, le partage de ressources et le développement de solutions technologiques et commerciales durables.\n\nSa vision : devenir le premier incubateur de talents et d'entreprises au service de l'Église et de la société en Côte d'Ivoire, en bâtissant une communauté solidaire, innovante et économiquement autonome.\n\nLe REJCC allie l'excellence entrepreneuriale et l'innovation à la puissance de la foi et de la solidarité chrétienne. Il ne forme pas seulement des femmes et des hommes d'affaires : il bâtit une communauté éthique où la création de richesse est mise au service de l'Église et de la société.\n\nSes valeurs : foi, excellence, solidarité, impact et création de richesse.\n\nRejoindre le REJCC, c'est accéder à un réseau d'excellence pour entreprendre, grandir et réussir ensemble.\n\nEnsemble pour l'excellence.\nrejcc.site", null],
@@ -89,6 +89,9 @@ class OutilsCommunication
             'mention-consentement-image' => ['mentions', 'Consentement photo et vidéo (événements)', "Des photos et des vidéos seront prises pendant cet événement. Elles pourront être publiées par le REJCC ({$nom}) sur son site et ses réseaux sociaux pour faire connaître ses activités. Si vous ne souhaitez pas apparaître sur ces images, merci de le signaler à l'équipe d'accueil ou d'écrire à contact@rejcc.site : nous retirerons toute image sur simple demande.", null],
             'mention-consentement-portrait' => ['mentions', 'Consentement portrait (CathoImpact, témoignages)', "J'autorise le REJCC ({$nom}) à publier mon portrait (texte, photo et, le cas échéant, vidéo) sur son site et ses réseaux sociaux, sans contrepartie financière. Je peux demander à tout moment la modification ou le retrait de ce contenu en écrivant à contact@rejcc.site.", null],
         ];
+
+        // Domaine et adresse de contact actuels (rejcc.org), jamais écrits en dur.
+        return array_map(fn ($t) => [$t[0], $t[1], Domaine::actualiser($t[2]), $t[3]], $textes);
     }
 
     /**

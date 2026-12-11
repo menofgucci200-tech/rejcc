@@ -13,4 +13,10 @@ class Site
     {
         return rtrim((string) config('services.site.url'), '/').'/'.ltrim($path, '/');
     }
+
+    /** Nom de domaine du site public, pour l'affichage (ex. « rejcc.org »). */
+    public static function hote(): string
+    {
+        return (string) (parse_url((string) config('services.site.url'), PHP_URL_HOST) ?: 'rejcc.org');
+    }
 }

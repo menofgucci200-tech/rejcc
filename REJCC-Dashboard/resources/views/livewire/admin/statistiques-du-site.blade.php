@@ -25,7 +25,7 @@
         <x-admin-light.onglets groupe="statistiques" />
         <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-                <h2 class="mb-1 text-[17px] font-bold text-brand">Audience de rejcc.site</h2>
+                <h2 class="mb-1 text-[17px] font-bold text-brand">Audience de {{ \App\Support\Site::hote() }}</h2>
                 <div class="h-[3px] w-9 rounded bg-accent"></div>
                 <p class="mt-2 max-w-2xl text-xs text-[#5B677A]">Mesure anonyme et sans cookie : aucune adresse IP ni aucun profil n'est conservé. Un visiteur est compté une fois par jour ; les robots, l'espace membre et les préchargements ne sont pas comptés.</p>
             </div>

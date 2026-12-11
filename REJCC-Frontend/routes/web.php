@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.home')->name('home');
 Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class);
+Route::get('/robots.txt', \App\Http\Controllers\RobotsController::class);
 // Mesure d'audience anonyme (pages ouvertes par wire:navigate) et liens de suivi de la Communication.
 Route::post('/mesure', [\App\Http\Controllers\MesureController::class, 'vue'])->middleware('throttle:120,1')->name('mesure');
 Route::get('/l/{code}', [\App\Http\Controllers\MesureController::class, 'lien'])->where('code', '[A-Za-z0-9-]{1,40}')->middleware('throttle:60,1')->name('lien-suivi');

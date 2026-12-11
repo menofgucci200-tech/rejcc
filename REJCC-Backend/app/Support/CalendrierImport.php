@@ -34,7 +34,7 @@ class CalendrierImport
         'facebook' => 'facebook', 'fb' => 'facebook',
         'instagram' => 'instagram', 'insta' => 'instagram', 'ig' => 'instagram',
         'whatsapp' => 'whatsapp', 'whats app' => 'whatsapp', 'wa' => 'whatsapp', 'statut whatsapp' => 'whatsapp',
-        'site' => 'site', 'site web' => 'site', 'site internet' => 'site', 'rejcc.site' => 'site',
+        'site' => 'site', 'site web' => 'site', 'site internet' => 'site', 'rejcc.site' => 'site', 'rejcc.org' => 'site',
         'email' => 'email', 'e-mail' => 'email', 'mail' => 'email', 'courriel' => 'email', 'newsletter' => 'email',
         'annonces' => 'annonces', 'annonce' => 'annonces', 'communaute' => 'annonces', 'plateforme' => 'annonces',
     ];
