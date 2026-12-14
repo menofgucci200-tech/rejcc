@@ -1,6 +1,8 @@
 # Vidéos « parcours » de chaque espace
 
-Une vidéo par espace, qui montre pas à pas comment faire chaque parcours. Voix off, musique douce, 1920×1080.
+Une vidéo par espace, qui montre pas à pas comment faire chaque parcours. Voix off et musique douce.
+
+Chaque vidéo existe en deux versions : `REJCC-<espace>.mp4`, filmée sur ordinateur (1920×1080), et `REJCC-<espace>-mobile.mp4`, filmée sur téléphone et verticale (1080×1920). Les parcours sont les mêmes ; la voix dit « touchez » au lieu de « cliquez ».
 
 | Vidéo | Pour qui | Parcours montrés |
 |---|---|---|
@@ -24,3 +26,5 @@ Prérequis : les serveurs locaux (`backend-film`, `vite`, `frontend`, `dashboard
 2. `./produire.sh <espace>` : voix, musique, sous-titres, rendu et assemblage.
 
 Changer une phrase ne demande que l'étape 2 ; changer un geste demande les deux.
+
+Pour la version téléphone, ajouter `MOBILE=1` devant les deux commandes. Dans `source/espaces/<espace>.js`, les champs `ditV`, `labelV`, `titreV` et `v` (geste) remplacent ceux de l'ordinateur quand l'écran du téléphone est différent.

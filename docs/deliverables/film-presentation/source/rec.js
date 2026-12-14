@@ -7,8 +7,8 @@ const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const SC = {
   home: { url: S + '/', w: 1440, h: 900, dpr: 4 / 3, dur: 16, warm: 3500,
     keys: [[0, 0], [2.6, 0], [5.2, 900], [6.4, 900], [10.8, 4300], [11.4, 4300], [14.0, 4980], [16, 4980]] },
-  mhome: { url: S + '/', w: 390, h: 844, dpr: 2, mobile: true, dur: 9, warm: 3500,
-    keys: [[0, 0], [2.0, 0], [5.0, 1500], [9, 3600]] },
+  vhome: { url: S + '/', w: 390, h: 700, dpr: 3, mobile: true, dur: 16, warm: 10100, // version verticale ; « servir » tombe avec la voix
+    keys: [[0, 0], [5.6, 0], [6.8, 1150], [7.4, 1150], [8.3, 2050], [9.2, 2050], [10.9, 5200], [16, 5260]] },
   dash: { url: S + '/espace-membre', w: 1440, h: 900, dpr: 4 / 3, dur: 8, warm: 3000, login: true, novt: true,
     keys: [[0, 0], [2.5, 0], [6.5, 520], [8, 520]] },
 };

@@ -9,6 +9,7 @@ let lastFocus = null;
 function buildOverlay(btn) {
     const portrait = window.innerHeight > window.innerWidth;
     const src = portrait ? btn.dataset.srcPortrait : btn.dataset.srcLandscape;
+    const captions = portrait ? btn.dataset.captionsPortrait : btn.dataset.captionsLandscape;
     const poster = portrait ? btn.dataset.posterPortrait : btn.dataset.posterLandscape;
 
     const el = document.createElement('div');
@@ -19,7 +20,7 @@ function buildOverlay(btn) {
     el.innerHTML = `
         <video playsinline preload="auto" poster="${poster}">
             <source src="${src}" type="video/mp4">
-            <track kind="subtitles" srclang="fr" label="Français" src="${btn.dataset.captions}">
+            <track kind="subtitles" srclang="fr" label="Français" src="${captions}">
         </video>
         <div class="rj-tour__bar">
             <button type="button" class="rj-tour__btn" data-tour-cc aria-pressed="false" title="Sous-titres">CC</button>

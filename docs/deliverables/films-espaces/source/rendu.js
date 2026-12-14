@@ -3,7 +3,7 @@ const { launch } = require('../../film-presentation/source/cdp'); const path = r
 const [slug, mode, a, b, c] = process.argv.slice(2); const SP = process.env.SP; const FPS = 30;
 (async () => {
   const br = await launch({ profile: `${SP}/chrome-rendu-${process.pid}`, port: 9400 + (process.pid % 500) });
-  await br.size(1920, 1080, false, 1);
+  const V = /-v$/.test(slug); await br.size(V ? 1080 : 1920, V ? 1920 : 1080, false, 1);
   await br.go('file://' + path.resolve(__dirname, 'film.html') + `?capture=1&slug=${slug}&sp=file://${SP}`, 1200);
   await br.ev('window.pret.then(() => document.fonts.ready).then(() => true)');
   const photo = (t, f, q) => br.ev(`window.renderAt(${t})`).then(() => br.shot(f, { type: 'jpeg', quality: q }));

@@ -3,7 +3,9 @@
 import json, subprocess, wave, os, sys
 VOICE = os.environ.get('VOICE', 'Thomas'); RATE = os.environ.get('RATE', '172')
 os.makedirs('vo', exist_ok=True)
-sc = json.load(open('script.json'))['cues']
+sc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'script.json')))['cues']
+if os.environ.get('MOBILE'):  # version verticale : phrases propres au téléphone (textV / sayV)
+    sc = [{**c, 'text': c.get('textV', c['text']), 'say': c.get('sayV', c['say'])} for c in sc]
 t = 0.0; out = []
 for i, c in enumerate(sc):
     t += c.get('lead', 0)

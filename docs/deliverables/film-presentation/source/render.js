@@ -2,9 +2,10 @@
 const { launch } = require('./cdp'); const path = require('path'); const fs = require('fs');
 const [mode, a, b, c] = process.argv.slice(2); const SP = process.env.SP; const FPS = 30;
 (async () => {
-  const br = await launch({ profile: `${SP}/chrome-render-${process.pid}`, port: 9350 + (process.pid % 40) });
-  await br.size(1920, 1080, false, 1);
-  await br.go('file://' + path.resolve('film.html') + '?capture=1&rec=file://' + SP, 1500);
+  const br = await launch({ profile: `${SP}/chrome-render-${process.pid}`, port: 9950 + (process.pid % 500) });
+  const V = !!process.env.MOBILE; // version verticale (film-v.js)
+  await br.size(V ? 1080 : 1920, V ? 1920 : 1080, false, 1);
+  await br.go('file://' + path.resolve('film.html') + '?capture=1&rec=file://' + SP + (V ? `&v=1&cues=file://${SP}/film-v/cues.js` : ''), 1500);
   await br.ev('document.fonts.ready.then(() => true)');
   const errs = await br.ev('window.__err || null'); if (errs) console.log(errs);
   if (mode === 'stills') {

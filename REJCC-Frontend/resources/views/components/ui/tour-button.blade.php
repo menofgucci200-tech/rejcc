@@ -3,15 +3,16 @@
     texte circulaire qui tourne. Au clic, le film de présentation (site,
     adhésion, validation, espace membre) s'ouvre en plein écran par une
     « plongée » circulaire (resources/js/tour-player.js).
-    Film de 2 min 36 en 16:9 (nouvelle version, décembre 2026) ; sur un écran vertical,
-    le lecteur l'affiche en entier (object-fit: contain).
+    Film de 2 min 36 (nouvelle version, décembre 2026), en deux formats : 16:9 filmé
+    sur ordinateur, 9:16 filmé sur téléphone. Le lecteur choisit selon l'écran.
 --}}
 <button type="button" class="rj-tour-fab" data-tour-open
     data-src-landscape="{{ asset('videos/plateforme-rejcc-16x9.mp4') }}"
-    data-src-portrait="{{ asset('videos/plateforme-rejcc-16x9.mp4') }}"
+    data-src-portrait="{{ asset('videos/plateforme-rejcc-9x16.mp4') }}"
     data-poster-landscape="{{ asset('videos/plateforme-rejcc-16x9.jpg') }}"
-    data-poster-portrait="{{ asset('videos/plateforme-rejcc-16x9.jpg') }}"
-    data-captions="{{ asset('videos/plateforme-rejcc.fr.vtt') }}"
+    data-poster-portrait="{{ asset('videos/plateforme-rejcc-9x16.jpg') }}"
+    data-captions-landscape="{{ asset('videos/plateforme-rejcc.fr.vtt') }}"
+    data-captions-portrait="{{ asset('videos/plateforme-rejcc-9x16.fr.vtt') }}"
     aria-label="Voir le film de présentation de la plateforme (2 min 36)">
     <svg class="rj-tour-fab__ring" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="rj-tour-circle" d="M60 60 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs>

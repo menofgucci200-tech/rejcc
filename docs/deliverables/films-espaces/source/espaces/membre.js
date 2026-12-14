@@ -5,7 +5,7 @@ module.exports = {
   fin: "Vous connaissez maintenant votre espace membre. Connectez-vous sur rejcc.org, et faites le premier pas.",
   parcours: [
     { titre: 'Se connecter', dit: 'Premier parcours : se connecter.', connexion: true, etapes: [
-      { label: 'Cliquer sur « Mon espace membre »', dit: "Depuis le site, cliquez sur Mon espace membre, en haut à droite.", actes: [{ va: '/', attend: 3900 }, { clic: /Mon espace membre/ }] },
+      { label: 'Cliquer sur « Mon espace membre »', dit: "Depuis le site, cliquez sur Mon espace membre, en haut à droite.", ditV: "Depuis le site, touchez Mon espace membre.", actes: [{ va: '/', attend: 3900 }, { clic: /Mon espace membre/ }] },
       { label: 'Saisir ses identifiants', dit: "Entrez l'adresse e-mail et le mot de passe choisis lors de votre adhésion, puis cliquez sur Se connecter.", actes: [{ connecte: 'koffi.kouassi@exemple.ci' }] },
       { label: 'Lire son tableau de bord', dit: "Votre tableau de bord s'ouvre. Le cadre « À faire maintenant » vous indique les prochaines actions utiles.", actes: [{ montre: { re: /^À faire maintenant/, tout: 1, parent: 1 } }, { vers: { re: /^Mes formations$/, tout: 1 }, marge: 120 }] } ] },
     { titre: 'Compléter son profil', dit: 'Deuxième parcours : compléter son profil.', etapes: [
@@ -38,9 +38,9 @@ module.exports = {
       { label: 'Vendre sur la marketplace', dit: "Et sur la marketplace, faites connaître vos produits et vos services aux autres membres.", actes: [{ va: '/espace-membre/marketplace' }, { montre: /Proposer un service/ }] } ] },
     { titre: 'Échanger en communauté', dit: 'Neuvième parcours : échanger avec la communauté.', etapes: [
       { label: 'Choisir un salon', dit: "Dans Communauté, choisissez un salon de discussion, et acceptez ses règles.", actes: [{ va: '/espace-membre/communaute' }, { clic: /Échanges & Networking/, attend: 2500 }, { clic: /^J'accepte les règles/, attend: 2500 }] },
-      { label: 'Participer', dit: "Écrivez votre message, répondez, partagez vos bonnes adresses. Le réseau vit grâce à vous.", actes: [{ tape: { css: 'main textarea' }, texte: "Bonjour Mariam ! Je travaille avec un très bon fournisseur à Koumassi, je t'envoie son contact." }, { clic: { css: 'main button[aria-label*="nvoyer"], main [data-test="envoyer"]' }, attend: 2500 }] } ] },
-    { titre: 'Sur son téléphone', dit: 'Et tout cela, aussi sur votre téléphone.', mobile: true, etapes: [
-      { label: "Retrouver l'essentiel", dit: "Sur mobile, l'espace membre s'adapte à votre écran. Les rubriques principales sont en bas.", actes: [{ va: '/espace-membre' }, { clic: { css: 'nav a[href$="/formations"]' } }, { clic: { css: 'nav a[href$="/messagerie"]' } }] },
+      { label: 'Participer', dit: "Écrivez votre message, répondez, partagez vos bonnes adresses. Le réseau vit grâce à vous.", actes: [{ tape: { css: 'main textarea' }, texte: "Bonjour Mariam ! Je travaille avec un très bon fournisseur à Koumassi, je t'envoie son contact." }, { clic: { css: 'main button[aria-label*="nvoyer"], main [data-test="envoyer"]' }, attend: 2500, v: { clic: { css: 'main button[aria-label*="nvoyer"], main [data-test="envoyer"]' }, attend: 2500, direct: 1 } }] } ] },
+    { titre: 'Sur son téléphone', titreV: 'Aller plus vite', dit: 'Et tout cela, aussi sur votre téléphone.', ditV: 'Dernier parcours : aller plus vite.', mobile: true, etapes: [
+      { label: "Retrouver l'essentiel", ditV: "Les rubriques principales sont toujours en bas de votre écran : accueil, formations, messages et événements.", dit: "Sur mobile, l'espace membre s'adapte à votre écran. Les rubriques principales sont en bas.", actes: [{ va: '/espace-membre' }, { clic: { css: 'nav a[href$="/formations"]' } }, { clic: { css: 'nav a[href$="/messagerie"]' } }] },
       { label: 'Suivre ses notifications', dit: "Et vos notifications vous rappellent les événements, les messages et les nouveautés.", actes: [{ va: '/espace-membre/notifications' }] } ] },
   ],
 };

@@ -17,6 +17,8 @@ Les vidéos qui montrent les parcours de chaque espace sont dans [`../films-espa
 |---|---|
 | `REJCC-presentation-plateforme-16x9-voix.mp4` | Version avec voix off et musique (1920×1080, 30 i/s) |
 | `REJCC-presentation-plateforme-16x9-musique.mp4` | Musique seule, pour une présentation commentée en direct |
+| `REJCC-presentation-plateforme-9x16-voix.mp4` | Version verticale pour téléphone, filmée sur téléphone (1080×1920, 2 min 37), avec voix off et musique |
+| `REJCC-presentation-plateforme-9x16.fr.vtt` | Sous-titres de la version verticale |
 | `REJCC-presentation-plateforme.fr.vtt` | Sous-titres français (texte de la voix off) |
 | `apercu.jpg` | Image d'aperçu |
 
@@ -38,3 +40,10 @@ Prérequis : les serveurs locaux (`backend-film`, `vite`, `frontend`, `dashboard
 4. `node --experimental-websocket render.js frames <dossier>` : rendu des images, puis assemblage avec ffmpeg.
 
 Pour voir un aperçu en direct, ouvrir `film.html?t=90&rec=file://$SP`, qui démarre à 90 s (`rec` indique le dossier des défilements enregistrés à l'étape 2).
+
+### Version verticale
+
+1. `node --experimental-websocket cap-mobile.js`, puis `rec.js vhome` : captures et défilements sur téléphone (390 × 700).
+2. `./produire-vertical.sh` : voix, musique, sous-titres, rendu (`film-v.js`) et assemblage. Il prépare aussi, dans `$SP/film-v`, la version légère du site (720×1280).
+
+Sur le site, le bouton vidéo choisit tout seul : version verticale si l'écran est plus haut que large, version 16:9 sinon (`REJCC-Frontend/resources/js/tour-player.js`).

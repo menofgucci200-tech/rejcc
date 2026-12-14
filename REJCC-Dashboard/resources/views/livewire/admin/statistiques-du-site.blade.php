@@ -111,7 +111,7 @@
             @endif
         </div>
 
-        <div class="grid gap-5 lg:grid-cols-2">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {{-- Pages les plus vues --}}
             <div class="rounded-[18px] border border-brand/10 bg-white p-5 shadow-[0_2px_8px_rgba(3,29,89,.05)]">
                 <p class="mb-3 text-[13px] font-bold text-brand">Pages les plus vues</p>

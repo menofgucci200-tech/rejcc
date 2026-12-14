@@ -75,7 +75,10 @@
 </head>
 <body>
 <div id="stage"></div>
-<script src="cues.js"></script>
-<script src="film.js"></script>
+<script>
+  // Version verticale (téléphone) : ?v=1&cues=<adresse de cues.js>
+  const q = new URLSearchParams(location.search);
+  document.write(`<script src="${q.get('cues') || 'cues.js'}"><\/script><script src="${q.has('v') ? 'film-v.js' : 'film.js'}"><\/script>`);
+</script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-# Voix guide (macOS « Thomas ») et minutage d'un film d'espace : python3 montage.py <espace>
+# Voix guide (macOS « Thomas ») et minutage d'un film d'espace : [MOBILE=1] python3 montage.py <espace>
 # Lit espaces/<espace>.js et les enregistrements ($SP/espaces/<espace>/actes.json) ; écrit $SP/tuto/<espace>/plan.js, cues.json et vo/.
 import json, os, re, subprocess, sys, wave
-slug = sys.argv[1]; SP = os.environ['SP']; D = f'{SP}/tuto/{slug}'; os.makedirs(D + '/vo', exist_ok=True)
-X = json.loads(subprocess.check_output(['node', 'plan.js', slug])); A = json.load(open(f'{SP}/espaces/{slug}/actes.json'))
+slug = sys.argv[1]; SP = os.environ['SP']; V = '-v' if os.environ.get('MOBILE') else ''; D = f'{SP}/tuto/{slug}{V}'; os.makedirs(D + '/vo', exist_ok=True)
+X = json.loads(subprocess.check_output(['node', 'plan.js', slug])); A = json.load(open(f'{SP}/espaces/{slug}{V}/actes.json'))
 VOICE = os.environ.get('VOICE', 'Thomas'); RATE = os.environ.get('RATE', '172')
 DIRE = [(r'dashboard(\.| point )rejcc\.org', 'dache-borde point Rèje point org'), (r'rejcc\.org', 'Rèje point org'), (r'REJCC', 'Rèje'), (r'e-mail', 'i-mèl'), (r'(?i)\bévénement', 'évènement'), (r'(?i)marketplace', 'markète-plèsse'),
         (r'QR code', 'Q R code'), (r'CathoImpact', 'Catho-Impacte'), (r'PDF', 'P D F'), (r'WhatsApp', 'Ouatsappe'), (r'Google Meet', 'Gougueul Mite'), (r'dashboard', 'dache-borde'), (r'\bstory\b', 'stori'), (r'[«»]', ''), (r' : ', ' : [[slnc 120]] '), (r'\. (?=[A-ZÀÉÊ])', '. [[slnc 200]] ')]
@@ -21,7 +21,7 @@ def voix(txt, t, ch):
     return t + d
 MINI = {'page': .9, 'clic': 1.5, 'saisie': 1.3, 'defile': 1.0, 'montre': 1.7}
 t = voix(X['intro'], 1.4, 'ouverture') + 1.1
-plan = {'slug': slug, 'hote': X['hote'], 'kicker': X['kicker'], 'titre': X['titre'], 'intro': [0, t], 'parcours': []}
+plan = {'slug': slug + V, 'hote': X['hote'], 'kicker': X['kicker'], 'titre': X['titre'], 'intro': [0, t], 'parcours': []}
 for p, a in zip(X['parcours'], A):
     P = {'titre': p['titre'], 'mobile': p['mobile'], 'carte': t, 'etapes': []}
     t = max(voix(p['dit'], t + .45, 'parcours') + .45, t + 2.3); P['debut'] = t
@@ -36,4 +36,4 @@ for p, a in zip(X['parcours'], A):
 plan['outro'] = t; t = voix(X['fin'], t + .9, 'signature') + 3.0; plan['end'] = round(t, 2)
 json.dump({'end': plan['end'], 'cues': cues}, open(D + '/cues.json', 'w'), ensure_ascii=False, indent=1)
 open(D + '/plan.js', 'w').write('window.PLAN = ' + json.dumps(plan, ensure_ascii=False) + ';\n')
-print(slug, f"{int(t//60)} min {int(t%60):02d}")
+print(slug + V, f"{int(t//60)} min {int(t%60):02d}")

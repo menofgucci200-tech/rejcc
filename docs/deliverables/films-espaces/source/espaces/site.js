@@ -11,7 +11,7 @@ module.exports = {
   fin: "Rendez-vous sur rejcc.org, et rejoignez un réseau, des talents, une même foi.",
   parcours: [
     { titre: 'Demander son adhésion', dit: 'Premier parcours : demander son adhésion.', etapes: [
-      { label: 'Cliquer sur « Adhérer »', dit: "En haut de chaque page, cliquez sur Adhérer.", actes: [{ va: '/', attend: 3900 }, { clic: /^Adhérer/, attend: 3000 }] },
+      { label: 'Cliquer sur « Adhérer »', labelV: 'Toucher « Rejoindre le réseau »', ditV: "Dès l'accueil, touchez Rejoindre le réseau.", dit: "En haut de chaque page, cliquez sur Adhérer.", actes: [{ va: '/', attend: 3900 }, { clic: /^Adhérer/, attend: 3000, v: { clic: /Rejoindre le réseau/, attend: 3000 } }] },
       { label: 'Remplir le formulaire', dit: "Le formulaire avance en huit étapes courtes : vos informations, votre diocèse et votre paroisse, votre profil, vos compétences, votre activité, et vos attentes.", actes: [{ tape: m('nom_complet'), texte: 'Rodrigue Kouassi' }, { js: remplir, attend: 1500 }, suivant, suivant, suivant, suivant, suivant, suivant, suivant] },
       { label: 'Relire et accepter la charte', dit: "À la dernière étape, relisez vos réponses, puis acceptez la charte du membre. Vous choisissez aussi d'apparaître ou non dans le répertoire, et de recevoir ou non nos communications.", actes: [{ clic: m('accepte_conditions'), gauche: 1, attend: 900 }, { clic: { re: /^Oui$/ }, attend: 900 }, { clic: { re: /^Oui$/, n: 1 }, attend: 900 }] },
       { label: 'Envoyer sa demande', dit: "Envoyez votre demande. Elle est aussitôt transmise au Bureau exécutif.", actes: [{ clic: /^(Envoyer|Soumettre|Valider|Confirmer)/, attend: 4000 }] } ] },

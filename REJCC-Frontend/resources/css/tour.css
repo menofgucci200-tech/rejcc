@@ -120,6 +120,7 @@ html.rj-tour-open body {
   z-index: 160;
   background: #031d59;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr); /* la vidéo tient toujours en entier dans l'écran */
   place-items: center;
   clip-path: circle(0 at var(--tx, 90%) var(--ty, 90%));
   transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1);

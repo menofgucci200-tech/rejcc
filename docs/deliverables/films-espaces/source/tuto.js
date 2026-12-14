@@ -1,18 +1,19 @@
 // Film d'un espace : sommaire, puis chaque parcours rejoué pas à pas. Tout est fonction du temps : window.renderAt(t).
 // Adresse : film.html?sp=file:///…&slug=membre  (plan.js vient de montage.py, les images de enregistrer.js)
 const Q = new URLSearchParams(location.search); const SP = Q.get('sp'), SLUG = Q.get('slug');
+const V = /-v$/.test(SLUG); // version verticale (1080 × 1920) pour téléphone
 const B = '../../film-presentation/source/brand/';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)); const lerp = (a, b, p) => a + (b - a) * p;
 const E = { out: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)), in: (t) => (t <= 0 ? 0 : Math.pow(2, 10 * t - 10)), io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), out3: (t) => 1 - Math.pow(1 - t, 3), back: (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2) };
 const P = (t, a, d, e = E.out) => e(clamp((t - a) / d));
 const H = (html, parent) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const el = d.firstChild; parent.appendChild(el); return el; };
-const stage = $('#stage'); const pending = []; const scenes = [];
+const stage = $('#stage'); if (V) Object.assign(stage.style, { width: '1080px', height: '1920px' }); const pending = []; const scenes = [];
 const setSrc = (img, src) => { if (img.getAttribute('src') !== src) { img.setAttribute('src', src); pending.push(img.decode().catch(() => { window.__err = 'image manquante : ' + src; })); } };
 const IMG = (f) => `${SP}/espaces/${SLUG}/${f}`;
 const fondu = (t, a, b, i = 0.4, o = 0.35) => P(t, a, i, E.out3) * (1 - P(t, b - o, o, E.io));
 const leve = (el, t, a, b) => { el.style.transform = `translateY(${(1 - P(t, a, 0.9)) * 120 + P(t, b - 0.45, 0.45, E.io) * 120}%)`; };
-const curseur = `<svg viewBox="0 0 24 24" class="abs" style="width:46px;height:46px;z-index:60;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"><path d="M4 2 L4 19 L8.6 14.8 L11.6 21.4 L14.4 20.1 L11.5 13.7 L17.6 13.4 Z" fill="#fff" stroke="#031d59" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const curseur = V ? `<div class="abs" style="width:74px;height:74px;border-radius:50%;z-index:60;background:rgba(3,29,89,.30);border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35)"></div>` : `<svg viewBox="0 0 24 24" class="abs" style="width:46px;height:46px;z-index:60;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"><path d="M4 2 L4 19 L8.6 14.8 L11.6 21.4 L14.4 20.1 L11.5 13.7 L17.6 13.4 Z" fill="#fff" stroke="#031d59" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 
 // Valeurs qui glissent d'une clé à la suivante (caméra, curseur)
 function glisse(cles, t, champs, d) { const v = {}; for (const c of champs) v[c] = cles[0][c]; for (const k of cles.slice(1)) { if (t < k.t) break; const p = P(t, k.t, k.d || d, E.io); for (const c of champs) v[c] = lerp(v[c], k[c], p); } return v; }
@@ -20,13 +21,13 @@ function glisse(cles, t, champs, d) { const v = {}; for (const c of champs) v[c]
 /* ---------- Ouverture ---------- */
 function ouverture(F) {
   const [a, b] = F.intro; const el = H('<div class="scene bg-navy"></div>', stage);
-  const logo = H(`<img class="abs" src="${B}rejcc-logo-white.svg" style="left:120px;top:120px;height:150px" alt="">`, el);
-  const g = H('<div class="abs" style="left:120px;top:360px;width:800px"></div>', el);
+  const logo = H(`<img class="abs" src="${B}rejcc-logo-white.svg" style="${V ? 'left:90px;top:130px;height:190px' : 'left:120px;top:120px;height:150px'}" alt="">`, el);
+  const g = H(`<div class="abs" style="${V ? 'left:90px;top:430px;width:920px' : 'left:120px;top:360px;width:800px'}"></div>`, el);
   const kk = H(`<div class="kicker" style="font-size:22px"><i></i><span class="mask"><span>${F.kicker}</span></span></div>`, g);
-  const h = H('<div class="anton" style="font-size:136px;margin-top:34px"></div>', g);
+  const h = H(`<div class="anton" style="font-size:${V ? 150 : 136}px;margin-top:34px"></div>`, g);
   const ls = F.titre.map((l, i) => H(`<span class="mask"><span class="${i ? 'caslon azure' : ''}">${l}</span></span>`, h).firstChild);
-  const n = F.parcours.length; const l = H(`<div class="abs" style="left:1060px;top:${540 - n * 35}px;width:740px"></div>`, el);
-  const its = F.parcours.map((p, i) => H(`<div class="som"><b>${i + 1}</b><span>${p.titre}</span></div>`, l));
+  const n = F.parcours.length; const l = H(`<div class="abs" style="${V ? `left:90px;top:960px;width:900px` : `left:1060px;top:${540 - n * 35}px;width:740px`}"></div>`, el);
+  const its = F.parcours.map((p, i) => H(`<div class="som${V ? ' v' : ''}"><b>${i + 1}</b><span>${p.titre}</span></div>`, l));
   scenes.push({ a, b, el, render(t) {
     logo.style.opacity = fondu(t, a + 0.1, b, 0.9);
     $('i', kk).style.transform = `scaleX(${P(t, a + 0.4, 0.7, E.io)})`; leve($('.mask>span', kk), t, a + 0.5, b); ls.forEach((x, i) => leve(x, t, a + 0.6 + i * 0.15, b));
@@ -37,8 +38,8 @@ function ouverture(F) {
 /* ---------- Carte de titre d'un parcours ---------- */
 function carte(F, p, i) {
   const a = p.carte, b = p.debut; const el = H('<div class="scene bg-cloud"></div>', stage);
-  const num = H(`<div class="abs anton" style="left:140px;top:250px;font-size:560px;line-height:1;color:rgba(79,111,191,.16)">${i + 1}</div>`, el);
-  const g = H('<div class="abs" style="left:620px;top:0;width:1180px;height:1080px;display:flex;flex-direction:column;justify-content:center"></div>', el);
+  const num = H(`<div class="abs anton" style="${V ? 'left:80px;top:300px;font-size:640px' : 'left:140px;top:250px;font-size:560px'};line-height:1;color:rgba(79,111,191,.16)">${i + 1}</div>`, el);
+  const g = H(`<div class="abs" style="${V ? 'left:90px;top:1000px;width:920px' : 'left:620px;top:0;width:1180px;height:1080px;display:flex;flex-direction:column;justify-content:center'}"></div>`, el);
   const kk = H(`<div class="kicker" style="color:#4f6fbf"><i></i><span class="mask"><span>Parcours ${i + 1} sur ${F.parcours.length}</span></span></div>`, g);
   const h = H(`<div class="anton" style="font-size:118px;margin-top:30px;line-height:1.06"><span class="mask"><span>${p.titre}</span></span></div>`, g);
   scenes.push({ a, b, el, render(t) {
@@ -50,12 +51,12 @@ function carte(F, p, i) {
 /* ---------- Un parcours ---------- */
 function parcours(F, p, i) {
   const a = p.debut, b = p.fin, mob = p.mobile; const el = H('<div class="scene bg-navy"></div>', stage);
-  const pan = H('<div class="pan"></div>', el);
-  const kk = H(`<div class="kicker" style="font-size:16px"><i></i><span>Parcours ${i + 1}</span></div>`, pan);
-  const h = H(`<h2 class="anton">${p.titre}</h2>`, pan); if (p.titre.length > 24) h.style.fontSize = '58px';
+  const pan = H(`<div class="pan${V ? ' v' : ''}"></div>`, el);
+  const kk = H(`<div class="kicker" style="font-size:16px"><i></i><span>${V ? `${F.kicker} · ${i + 1} / ${F.parcours.length}` : `Parcours ${i + 1}`}</span></div>`, pan);
+  const h = H(`<h2 class="anton">${p.titre}</h2>`, pan); if (!V && p.titre.length > 24) h.style.fontSize = '58px';
   const ets = p.etapes.map((e, k) => H(`<div class="et"><b>${k + 1}</b><span>${e.label}</span></div>`, pan));
-  const W = mob ? 390 : 1440, HH = mob ? 844 : 900, w = mob ? 396 : 1290, hh = Math.round(w * HH / W), K = w / W;
-  const x = mob ? 1010 : 558, y = mob ? 92 : 124; let app, vue, adr;
+  const W = mob ? 390 : 1440, HH = V ? 700 : mob ? 844 : 900, w = V ? 860 : mob ? 396 : 1290, hh = Math.round(w * HH / W), K = w / W;
+  const x = V ? 98 : mob ? 1010 : 558, y = V ? 324 : mob ? 92 : 124; let app, vue, adr;
   if (mob) { app = H(`<div class="phone" style="left:${x}px;top:${y}px"><div class="view" style="width:${w}px;height:${hh}px"></div></div>`, el); vue = $('.view', app); }
   else { app = H(`<div class="browser" style="left:${x}px;top:${y}px;width:${w}px"><div class="bar"><i></i><i></i><i></i><div class="url"></div></div><div class="view" style="height:${hh}px"></div></div>`, el); vue = $('.view', app); adr = $('.url', app); }
   const cam = H(`<div class="cam" style="width:${w}px;height:${hh}px"><img alt=""><img alt=""><div class="halo"></div></div>`, vue);
@@ -90,7 +91,7 @@ function parcours(F, p, i) {
     if (ha) { const r = ha[2], m = 8, pp = fondu(t, ha[0], ha[1], 0.3, 0.2); halo.style.opacity = pp; Object.assign(halo.style, { left: (r.x - m) * K + 'px', top: (r.y - m) * K + 'px', width: (r.w + 2 * m) * K + 'px', height: (r.h + 2 * m) * K + 'px' }); }
     const g = glisse(curs, t, ['x', 'y'], 0.6); const X2 = tx + g.x * K * c.z, Y2 = ty + g.y * K * c.z; const der = clics.filter((m) => m <= t + 0.08).pop(); const dt = der === undefined ? 9 : t - der;
     cur.style.opacity = gestes.length && t > gestes[0][0] ? P(t, gestes[0][0], 0.2) * (gestes.some((m) => t >= m[0] - 0.1 && t <= m[1] + 0.8) ? 1 : 0) : 0;
-    cur.style.transform = `translate(${X2 - 7}px, ${Y2 - 4}px) scale(${Math.abs(dt) < 0.09 ? 0.84 : 1})`; cur.style.left = cur.style.top = onde.style.left = onde.style.top = '0';
+    cur.style.transform = `translate(${X2 - (V ? 37 : 7)}px, ${Y2 - (V ? 37 : 4)}px) scale(${Math.abs(dt) < 0.09 ? 0.84 : 1})`; cur.style.left = cur.style.top = onde.style.left = onde.style.top = '0';
     onde.style.opacity = dt >= 0 && dt < 0.5 ? 1 - dt / 0.5 : 0; onde.style.transform = `translate(${X2}px, ${Y2}px) scale(${1 + E.out3(clamp(dt / 0.5)) * 2.6})`;
   } });
 }
@@ -98,10 +99,10 @@ function parcours(F, p, i) {
 /* ---------- Signature ---------- */
 function signature(F) {
   const a = F.outro, b = F.end; const el = H('<div class="scene bg-navy"></div>', stage);
-  const logo = H(`<img class="abs" src="${B}rejcc-logo-white.svg" style="left:50%;top:170px;height:240px" alt="">`, el);
-  const l1 = H(`<div class="abs anton" style="left:0;right:0;top:500px;text-align:center;font-size:120px"><span class="mask"><span>Ensemble, <span class="caslon red" style="font-size:132px">pour l'excellence.</span></span></span></div>`, el).querySelector('.mask>span');
-  const u = H(`<div class="tag red" style="left:50%;top:735px;font-size:36px;padding:20px 40px">${F.hote}</div>`, el);
-  const s = H(`<div class="abs" style="left:0;right:0;top:880px;text-align:center;font-weight:800;font-size:20px;letter-spacing:.3em;text-transform:uppercase">Réseau Entrepreneurial des Jeunes Chrétiens Catholiques · Côte d'Ivoire</div>`, el);
+  const logo = H(`<img class="abs" src="${B}rejcc-logo-white.svg" style="left:50%;top:${V ? 420 : 170}px;height:${V ? 320 : 240}px" alt="">`, el);
+  const l1 = H(`<div class="abs anton" style="left:0;right:0;top:${V ? 860 : 500}px;text-align:center;font-size:${V ? 150 : 120}px"><span class="mask"><span>Ensemble,${V ? '<br>' : ' '}<span class="caslon red" style="font-size:132px">pour l'excellence.</span></span></span></div>`, el).querySelector('.mask>span');
+  const u = H(`<div class="tag red" style="left:50%;top:${V ? 1270 : 735}px;font-size:36px;padding:20px 40px">${F.hote}</div>`, el);
+  const s = H(`<div class="abs" style="left:${V ? 90 : 0}px;right:${V ? 90 : 0}px;top:${V ? 1480 : 880}px;text-align:center;font-weight:800;font-size:${V ? 24 : 20}px;line-height:1.7;letter-spacing:${V ? ".2em" : ".3em"};text-transform:uppercase">Réseau Entrepreneurial des Jeunes Chrétiens Catholiques · Côte d'Ivoire</div>`, el);
   const noir = H('<div class="abs" style="inset:0;background:#000;z-index:9"></div>', el);
   scenes.push({ a, b: b + 1, el, render(t) { logo.style.opacity = P(t, a, 0.9, E.out3); logo.style.transform = `translateX(-50%) scale(${lerp(0.9, 1, P(t, a, 1.5, E.out3))})`; leve(l1, t, a + 0.6, 1e9);
     const k = P(t, a + 1.4, 0.7, E.back); u.style.opacity = clamp(k * 1.5); u.style.transform = `translateX(-50%) scale(${0.7 + 0.3 * k})`; s.style.opacity = 0.7 * P(t, a + 1.9, 0.7); noir.style.opacity = P(t, b - 0.9, 0.9, E.io); } });
@@ -115,7 +116,7 @@ window.pret = new Promise((ok) => { const s = document.createElement('script'); 
   window.renderAt = async (t) => {
     for (const s2 of scenes) { const on = t >= s2.a && t < s2.b; s2.el.style.visibility = on ? 'visible' : 'hidden'; if (on) s2.render(t); }
     const carte2 = F.parcours.some((p) => t >= p.carte && t < p.debut); hud.style.opacity = t < F.parcours[0].carte ? 0 : fondu(t, F.parcours[0].carte, F.outro, 0.5);
-    $('.brand', hud).style.opacity = carte2 ? 0 : 1; seg.style.filter = carte2 ? 'invert(0)' : ''; barres.forEach((u, i) => { const p = F.parcours[i]; u.style.transform = `scaleX(${clamp((t - p.carte) / (p.fin - p.carte))})`; u.parentNode.style.background = carte2 ? 'rgba(3,29,89,.12)' : ''; });
+    $('.brand', hud).style.opacity = carte2 || V ? 0 : 1; seg.style.filter = carte2 ? 'invert(0)' : ''; barres.forEach((u, i) => { const p = F.parcours[i]; u.style.transform = `scaleX(${clamp((t - p.carte) / (p.fin - p.carte))})`; u.parentNode.style.background = carte2 ? 'rgba(3,29,89,.12)' : ''; });
     while (pending.length) await pending.shift(); return true; };
   ok(true); }; document.body.appendChild(s); });
-if (!Q.has('capture')) window.pret.then(() => { const t0 = performance.now(), st = +(Q.get('t') || 0); stage.style.zoom = Math.min(innerWidth / 1920, innerHeight / 1080); const f = async () => { await window.renderAt(st + (performance.now() - t0) / 1000); requestAnimationFrame(f); }; f(); });
+if (!Q.has('capture')) window.pret.then(() => { const t0 = performance.now(), st = +(Q.get('t') || 0); stage.style.zoom = Math.min(innerWidth / (V ? 1080 : 1920), innerHeight / (V ? 1920 : 1080)); const f = async () => { await window.renderAt(st + (performance.now() - t0) / 1000); requestAnimationFrame(f); }; f(); });
