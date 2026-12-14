@@ -30,6 +30,26 @@ class Espace
         return self::autorise($user) ? ($user['bureau_departement'] ?? null) : null;
     }
 
+    /**
+     * Vidéo « Comment ça marche ? » à proposer (x-ui.bouton-guide) : celle du
+     * département du compte, ou celle de la page pour l'administration générale.
+     */
+    public static function guide(?array $user): string
+    {
+        $departement = self::departement($user);
+        if ($departement === null) {
+            $route = RouteCourante::nom();
+            $departement = match (true) {
+                $route === 'departements.show' => request()->route('slug') ?? request()->route('departement'),
+                AdminNav::fil($route)[0] === 'Communication' => 'communication',
+                in_array($route, ['admin.formations', 'admin.lives', 'admin.formateurs', 'admin.parcours', 'admin.certificats', 'admin.apprenants'], true) => 'formation',
+                default => null,
+            };
+        }
+
+        return in_array($departement, ['communication', 'formation'], true) ? $departement : 'administration';
+    }
+
     /** Icône illustrée de chaque département (x-ui.illustration). */
     public const ILLUSTRATIONS = [
         'tresorerie' => 'argent', 'juridique' => 'balance', 'comptable' => 'cahier', 'informatique' => 'ordinateur',

@@ -96,6 +96,9 @@
                     @endforeach
                 </div>
             @endif
+            <x-ui.bouton-guide espace="site" variante="lien" class="mt-7 inline-flex items-center gap-2.5 self-start text-sm font-semibold text-white">
+                <span class="flex size-9 items-center justify-center rounded-full bg-accent"><x-ui.icon name="play" class="ml-0.5 size-4" /></span> Comment ça marche ? (vidéo)
+            </x-ui.bouton-guide>
             <div class="mt-8 flex flex-col gap-3 pb-8">
                 <x-ui.button :href="route('mon-espace')" wire:navigate variant="white" size="lg" class="w-full">
                     <span class="inline-flex items-center gap-2"><x-ui.icon name="user" class="size-4" /> Mon espace membre</span>

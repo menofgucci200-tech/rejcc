@@ -28,3 +28,9 @@ Prérequis : les serveurs locaux (`backend-film`, `vite`, `frontend`, `dashboard
 Changer une phrase ne demande que l'étape 2 ; changer un geste demande les deux.
 
 Pour la version téléphone, ajouter `MOBILE=1` devant les deux commandes. Dans `source/espaces/<espace>.js`, les champs `ditV`, `labelV`, `titreV` et `v` (geste) remplacent ceux de l'ordinateur quand l'écran du téléphone est différent.
+
+## Sur la plateforme : bouton « Comment ça marche ? »
+
+Le bouton (`x-ui.bouton-guide`, dans REJCC-Frontend et REJCC-Dashboard) ouvre la vidéo de l'espace, en version téléphone ou ordinateur selon l'écran. Il est en bas du menu latéral de l'espace membre et du dashboard. Sur le site, il est dans le menu mobile, le pied de page et la première étape du formulaire d'adhésion. Dans le dashboard, les départements Communication et Formation ont leur propre vidéo ; l'administration générale a celle de la page ouverte (`App\Support\Espace::guide`).
+
+Les fichiers lus sont des copies allégées, dans `public/videos` de chaque application : `guide-<espace>-16x9.mp4` (1600×900, `-crf 27`) et `guide-<espace>-9x16.mp4` (720×1280, `-crf 26`), avec leur `.jpg` et leur `.fr.vtt`. Après avoir refait une vidéo, il faut refaire ces copies.

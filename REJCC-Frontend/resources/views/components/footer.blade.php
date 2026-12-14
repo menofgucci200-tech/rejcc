@@ -47,6 +47,7 @@
                     @foreach ($exploreLinks as $item)
                         <li><a href="{{ url($item['href']) }}" wire:navigate class="text-sm text-white/70 transition-colors hover:text-white">{{ $item['label'] }}</a></li>
                     @endforeach
+                    <li><x-ui.bouton-guide espace="site" variante="lien" class="text-left text-sm text-white/70 transition-colors hover:text-white">Comment ça marche ? (vidéo)</x-ui.bouton-guide></li>
                 </ul>
                 <ul class="mt-7 space-y-3 text-sm text-white/70">
                     <li class="flex items-center gap-2.5">

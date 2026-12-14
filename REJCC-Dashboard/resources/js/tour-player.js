@@ -1,4 +1,5 @@
-// Lecteur immersif du film de présentation de la plateforme REJCC.
+// Lecteur immersif des vidéos du REJCC : film de présentation et guides
+// « Comment ça marche ? » de chaque espace (data-tour-guide, avec barre de lecture).
 // Ouvert par le bouton flottant [data-tour-open] : l'écran « plonge » dans la
 // vidéo par un cercle qui s'ouvre depuis le bouton. Choisit la version 9:16
 // sur un écran en hauteur (téléphone), 16:9 sinon. Échap ou ✕ pour fermer.
@@ -9,27 +10,35 @@ let lastFocus = null;
 function buildOverlay(btn) {
     const portrait = window.innerHeight > window.innerWidth;
     const src = portrait ? btn.dataset.srcPortrait : btn.dataset.srcLandscape;
+    const captions = portrait ? btn.dataset.captionsPortrait : btn.dataset.captionsLandscape;
     const poster = portrait ? btn.dataset.posterPortrait : btn.dataset.posterLandscape;
+
+    const guide = 'tourGuide' in btn.dataset;
+    const fin = guide
+        ? `<h2>À vous<br>de jouer !</h2>
+            <div class="row">
+                <button type="button" class="rj-tour__cta" data-tour-close>Fermer la vidéo</button>`
+        : `<h2>Prêt à nous<br>rejoindre ?</h2>
+            <div class="row">
+                <a class="rj-tour__cta" href="/adhesion">Commencer mon adhésion →</a>`;
 
     const el = document.createElement('div');
     el.className = 'rj-tour';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    el.setAttribute('aria-label', 'Film de présentation de la plateforme REJCC');
+    el.setAttribute('aria-label', btn.dataset.titre || 'Film de présentation de la plateforme REJCC');
     el.innerHTML = `
-        <video playsinline preload="auto" poster="${poster}">
+        <video playsinline ${guide ? 'controls controlslist="nodownload"' : ''} preload="auto" poster="${poster}">
             <source src="${src}" type="video/mp4">
-            <track kind="subtitles" srclang="fr" label="Français" src="${btn.dataset.captions}">
+            <track kind="subtitles" srclang="fr" label="Français" src="${captions}">
         </video>
         <div class="rj-tour__bar">
             <button type="button" class="rj-tour__btn" data-tour-cc aria-pressed="false" title="Sous-titres">CC</button>
             <button type="button" class="rj-tour__btn" data-tour-close aria-label="Fermer la vidéo">✕</button>
         </div>
         <div class="rj-tour__end">
-            <h2>Prêt à nous<br>rejoindre ?</h2>
-            <div class="row">
-                <a class="rj-tour__cta" href="/adhesion">Commencer mon adhésion →</a>
-                <button type="button" class="rj-tour__btn" data-tour-replay>Revoir le film</button>
+            ${fin}
+                <button type="button" class="rj-tour__btn" data-tour-replay>${guide ? 'Revoir la vidéo' : 'Revoir le film'}</button>
             </div>
         </div>`;
     return el;
@@ -68,7 +77,7 @@ function open(btn) {
     const track = video.textTracks[0];
     if (track) track.mode = 'hidden';
 
-    overlay.querySelector('[data-tour-close]').addEventListener('click', close);
+    overlay.querySelectorAll('[data-tour-close]').forEach((b) => b.addEventListener('click', close));
     overlay.querySelector('[data-tour-cc]').addEventListener('click', (e) => {
         const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
         e.currentTarget.setAttribute('aria-pressed', String(on));
@@ -80,13 +89,15 @@ function open(btn) {
         video.play();
     });
     video.addEventListener('ended', () => overlay?.classList.add('is-ended'));
+    video.addEventListener('play', () => overlay?.classList.remove('is-ended'));
     document.addEventListener('keydown', onKey);
 
     // Plongée : le cercle s'ouvre depuis le bouton, puis la lecture démarre (avec le son,
     // autorisé car déclenchée par le clic).
     requestAnimationFrame(() => requestAnimationFrame(() => overlay?.classList.add('is-open')));
     video.play().catch(() => { video.controls = true; });
-    video.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+    // Avec la barre de lecture du navigateur, le clic met déjà en pause.
+    video.addEventListener('click', () => { if (!video.controls) video.paused ? video.play() : video.pause(); });
     overlay.querySelector('[data-tour-close]').focus({ preventScroll: true });
 }
 

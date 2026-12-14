@@ -93,6 +93,9 @@
         @endforeach
     </nav>
 
+    {{-- Vidéo des parcours de l'espace --}}
+    <div class="px-3 pb-3 pt-2"><x-ui.bouton-guide :espace="\App\Support\Espace::guide(session('api_user'))" /></div>
+
     {{-- Carte utilisateur + menu --}}
     <div x-data="{ menu: false }" @click.outside="menu = false" @keydown.escape.window="menu = false" class="relative border-t border-[#EFEAE1] p-3">
         <div x-show="menu" x-transition.origin.bottom style="display: none" class="absolute bottom-[calc(100%-4px)] left-3 right-3 z-20 overflow-hidden rounded-[14px] bg-white py-1.5 text-[13px] shadow-[0_20px_50px_-12px_rgba(3,29,89,.55)]">

@@ -28,6 +28,13 @@
                 </div>
             </div>
 
+            {{-- Vidéo des parcours, pour qui hésite avant de commencer --}}
+            @if ($step === 0)
+                <x-ui.bouton-guide espace="site" variante="lien" class="mb-4 inline-flex items-center gap-2 text-[13px] font-bold text-brand hover:text-accent">
+                    <span class="flex size-7 items-center justify-center rounded-full bg-accent text-white"><x-ui.icon name="play" class="ml-0.5 size-3" /></span> Comment ça marche ? Voir la vidéo
+                </x-ui.bouton-guide>
+            @endif
+
             {{-- Barre de progression fine --}}
             <div class="mb-6 h-1.5 overflow-hidden rounded-full bg-brand/10">
                 <div class="h-full rounded-full transition-all duration-300" style="width: {{ round(($step + 1) / 8 * 100) }}%; background: linear-gradient(90deg, #AC0100, #D95B5A)"></div>
