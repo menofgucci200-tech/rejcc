@@ -16,7 +16,7 @@ const FILL = `(async () => { const w = Livewire.all()[0].$wire; const d = ${JSON
   for (let s = 0; s < 8; s++) {
     await c.ev('scrollTo(0,0)'); await c.sleep(600);
     if (s === 0) { await c.shot(`${OUT}/d_adh_0_vide.png`); await c.ev(FILL); await c.sleep(1200); }
-    if (s === 7) { await c.ev(`(async()=>{const w=Livewire.all()[0].$wire; w.set('accepte_conditions', true); await w.$commit();})()`); await c.sleep(800); }
+    if (s === 7) { await c.ev(`(async()=>{const w=Livewire.all()[0].$wire; w.set('accepte_conditions', true, false); w.set('consentement_repertoire', 'oui', false); w.set('consentement_communications', 'oui', false); await w.$commit();})()`); await c.sleep(800); }
     await c.ev('scrollTo(0,0)'); await c.sleep(500);
     await c.shot(`${OUT}/d_adh_${s}.png`);
     await c.shot(`${OUT}/d_adh_${s}_full.png`, { full: true });

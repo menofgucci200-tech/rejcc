@@ -1,6 +1,6 @@
 # Musique originale (reprise du film « Le parcours d'adhésion »), calée sur la durée du film de présentation — synthèse 100 % code (aucun échantillon externe).
 # Afro-pop douce : kalimba, marimba, nappe, basse ronde, percussions légères. 100 BPM, la mineur / do majeur.
-import json, wave, numpy as np
+import json, os, wave, numpy as np
 from scipy.signal import fftconvolve
 
 SR = 44100
@@ -67,7 +67,7 @@ CH = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]   # la min, fa, do
 ROOT = [45, 41, 48, 43]
 def chord(bar): return CH[bar % 4]
 total_bars = int(END / BAR) + 1
-S_A, S_B, S_BRK, S_C, S_OUT = 4, 16, 37, 43, 57   # mesures de début de section
+S_A, S_B, S_BRK, S_C, S_OUT = map(int, os.environ.get('SECTIONS', '4,16,34,40,54').split(','))   # mesures de début de section
 
 for b in range(total_bars):
     t0 = b * BAR

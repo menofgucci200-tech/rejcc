@@ -1,11 +1,15 @@
-# Film « La plateforme REJCC » (2 min 44) : conférence de presse
+# Film « La plateforme REJCC » (2 min 36) : conférence de presse
 
 Ce film présente la nouvelle version de la plateforme à un futur membre :
 - les trois interfaces (site public, espace membre et application, back-office) ;
 - le site public ;
-- le parcours d'adhésion complet (formulaire en 8 étapes, suivi, validation par le Bureau exécutif, e-mail de bienvenue, connexion, abonnement à 10 000 F CFA) ;
+- le parcours d'adhésion complet (formulaire en 8 étapes, suivi, validation par le Bureau exécutif, e-mail de bienvenue, connexion) ;
 - l'espace membre (tableau de bord, carte de membre, annuaire, groupes, messagerie, formations, parcours, certificats, mentorat, événements, projets, emplois, marketplace, application mobile) ;
 - un rapide survol du back-office.
+
+Le film ne parle pas de l'abonnement annuel (demande du 14 décembre 2026) : `source/cdp.js` masque aussi toute mention de l'abonnement ou de son prix au moment des captures.
+
+Les vidéos qui montrent les parcours de chaque espace sont dans [`../films-espaces`](../films-espaces/README.md).
 
 ## Fichiers
 
@@ -30,7 +34,7 @@ Prérequis : les serveurs locaux (`backend-film`, `vite`, `frontend`, `dashboard
 
 1. `node --experimental-websocket cap-adhesion.js`, puis `cap-pages.js` : captures fixes.
 2. `node --experimental-websocket rec.js home`, puis `rec.js dash` : défilements enregistrés image par image.
-3. `python3 voix.py`, `python3 music.py`, `python3 mix.py` : voix, musique et mixage.
+3. `python3 voix.py`, `python3 music.py`, `python3 mix.py`, puis `python3 vtt.py ../REJCC-presentation-plateforme.fr.vtt` : voix, musique, mixage et sous-titres.
 4. `node --experimental-websocket render.js frames <dossier>` : rendu des images, puis assemblage avec ffmpeg.
 
-Pour voir un aperçu en direct, ouvrir `film.html?t=90`, qui démarre à 90 s.
+Pour voir un aperçu en direct, ouvrir `film.html?t=90&rec=file://$SP`, qui démarre à 90 s (`rec` indique le dossier des défilements enregistrés à l'étape 2).

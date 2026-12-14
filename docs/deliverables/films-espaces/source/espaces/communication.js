@@ -1,0 +1,34 @@
+const m = (model, x = {}) => ({ model, ...x });
+module.exports = {
+  slug: 'communication', base: 'dashboard', hote: 'dashboard.rejcc.org', compte: 'dash.communication@rejcc.test', kicker: "L'espace Communication", titre: ['Faire', 'rayonner.'],
+  intro: "Voici l'espace du département Communication et Marketing. Planifier, répondre aux départements, valoriser les membres, et mesurer les résultats : tout est réuni ici.",
+  fin: "L'espace Communication est à vous. Connectez-vous sur dashboard point rejcc.org, et faites rayonner le réseau.", finTexte: "L'espace Communication est à vous. Connectez-vous sur dashboard.rejcc.org, et faites rayonner le réseau.",
+  parcours: [
+    { titre: 'Commencer sa journée', dit: 'Premier parcours : commencer sa journée.', etapes: [
+      { label: "Voir ce qu'il y a à faire", dit: "Dès la connexion, l'accueil vous dit quoi publier aujourd'hui, et ce qui attend votre réponse.", actes: [{ va: '/departements/communication' }, { montre: { re: /^Publier aujourd'hui/, tout: 1, parent: 1 } }] },
+      { label: 'Utiliser les raccourcis', dit: "Les raccourcis mènent droit à l'essentiel : planifier, créer un visuel, répondre aux demandes, ou examiner les candidatures CathoImpact.", actes: [{ montre: /Planifier une publication/ }, { montre: /^Créer un visuel/ }, { montre: /^Répondre aux demandes/ }, { montre: /^Examiner CathoImpact/ }] } ] },
+    { titre: 'Planifier une publication', dit: 'Deuxième parcours : planifier une publication.', etapes: [
+      { label: 'Ouvrir le calendrier éditorial', dit: "Le calendrier montre toutes les publications du mois, avec leur canal et leur statut.", actes: [{ va: '/admin/communication/calendrier' }, { vers: { re: /Immaculée Conception/ } }] },
+      { label: 'Créer la publication', dit: "Cliquez sur Nouvelle publication. Choisissez la date, l'heure et le type : les canaux conseillés sont cochés pour vous.", actes: [{ clic: /^Nouvelle publication/ }, { tape: m('date'), texte: '2026-12-22' }, { tape: m('heure'), texte: '18:00' }, { choisit: m('type'), val: 'portrait', attend: 1500 }] },
+      { label: "L'ajouter au calendrier", dit: "Donnez-lui un titre, précisez le responsable, puis cliquez sur Ajouter au calendrier.", actes: [{ tape: m('titre'), texte: 'Portrait : Christelle Aka, directrice' }, { clic: /^Ajouter au calendrier/, attend: 3000 }, { vers: { re: /Portrait : Christelle Aka/ } }] } ] },
+    { titre: 'Traiter une demande', dit: "Troisième parcours : traiter la demande d'un département.", etapes: [
+      { label: 'Lire la demande', dit: "Les départements vous écrivent depuis leur propre espace. Ouvrez la demande pour lire le message, la date souhaitée et les canaux.", actes: [{ va: '/admin/communication/demandes' }, { clic: /^Ouvrir/, attend: 2500 }] },
+      { label: 'Accepter, puis planifier', dit: "Acceptez la demande, puis planifiez-la : elle rejoint votre calendrier, et le demandeur est prévenu.", actes: [{ clic: '[data-test=action-accepter]', attend: 2500 }, { clic: '[data-test=action-planifier]', attend: 1500 }, { clic: { css: 'form button[type=submit], form button:not([type=button])', dans: '[data-test=form-planifier]' }, attend: 3000 }] } ] },
+    { titre: 'Étudier un récit CathoImpact', dit: 'Quatrième parcours : étudier un récit CathoImpact.', etapes: [
+      { label: 'Ouvrir une candidature', dit: "Chaque récit envoyé depuis le site arrive ici. Ouvrez une candidature pour lire le parcours.", actes: [{ va: '/admin/cathoimpact' }, { clic: { css: '[data-test=ouvrir-1], [data-test^=ouvrir-]' }, attend: 2500 }] },
+      { label: "Passer à l'étape suivante", dit: "Faites avancer la candidature étape par étape : retenue, questionnaire, création, puis publication. Chacun sait toujours où en est le portrait.", actes: [{ clic: { css: '[data-test^=etape]' }, attend: 2500 }] },
+      { label: 'Publier dans la galerie', dit: "Une fois publié sur les réseaux, le portrait rejoint la galerie « Ils ont inspiré » du site.", actes: [{ va: '/admin/cathoimpact' }, { clic: /^Galerie du site/, attend: 2000 }] } ] },
+    { titre: 'Créer un visuel', dit: 'Cinquième parcours : créer un visuel.', etapes: [
+      { label: 'Choisir un modèle', dit: "Le générateur propose des modèles aux couleurs du REJCC : annonce, rappel, verset, bienvenue, portrait.", actes: [{ va: '/admin/communication/visuels', attend: 3500 }, { clic: /^Rappel « C'est demain/, attend: 1500 }, { clic: /^Citation ou verset/, attend: 1500 }, { clic: /^Annonce d'événement/, attend: 1500 }] },
+      { label: 'Adapter le texte et le format', dit: "Modifiez le texte : l'aperçu change en direct. Choisissez le format, post, carré ou story, et la couleur.", actes: [{ tape: 'main textarea', texte: 'Messe et dîner de gala' }, { tape: { css: 'main input[type=text]', n: 1 }, texte: 'Dimanche 17 janvier 2027' }, { tape: { css: 'main input[type=text]', n: 2 }, texte: '18 h 00' }, { tape: { css: 'main input[type=text]', n: 3 }, texte: 'Saint-Jean de Cocody' }, { js: 'scrollTo(0,0)' }, { clic: /^Story/, attend: 1500 }, { clic: /^Rouge/, attend: 1500 }] },
+      { label: 'Télécharger', dit: "Puis téléchargez l'image, prête à publier.", actes: [{ montre: /^Télécharger en PNG/ }] } ] },
+    { titre: 'Utiliser les ressources', dit: 'Sixième parcours : utiliser les ressources.', etapes: [
+      { label: 'Copier un texte prêt', dit: "Présentations, hashtags, messages types : copiez un texte validé en un clic.", actes: [{ va: '/admin/communication/textes' }, { clic: /^Copier$/, attend: 900 }] },
+      { label: 'Retrouver la charte', dit: "La boîte à outils réunit les couleurs, les logos et les règles de la marque.", actes: [{ clic: /^Boîte à outils de marque/, attend: 2500 }] },
+      { label: 'Tenir ses contacts médias', dit: "Et le fichier des contacts médias garde vos journalistes et vos partenaires à portée de main.", actes: [{ clic: /^Contacts médias/, attend: 2500 }] } ] },
+    { titre: 'Mesurer les résultats', dit: 'Septième parcours : mesurer les résultats.', etapes: [
+      { label: "Suivre l'audience du site", dit: "Les statistiques montrent les visites, les pages les plus vues, et l'origine des visiteurs.", actes: [{ va: '/admin/communication/statistiques' }, { vers: { re: /^Pages les plus vues/, tout: 1 } }] },
+      { label: 'Créer un lien de suivi', dit: "Avec un lien de suivi, vous saurez combien de personnes sont venues grâce à une affiche, ou à un message WhatsApp.", actes: [{ js: 'scrollTo(0,0)' }, { clic: /^Liens de suivi/, attend: 2500 }, { tape: m('libelle'), texte: 'Affiche du gala' }, { tape: m('cible'), texte: 'https://rejcc.org/evenements' }, { clic: /^Créer le lien/, attend: 2500 }] },
+      { label: 'Présenter son bilan', dit: "Enfin, le bilan mensuel se prépare tout seul. Il ne reste qu'à l'imprimer, ou à l'enregistrer en PDF.", actes: [{ clic: /^Bilan mensuel/, attend: 3000 }, { montre: /^Imprimer/ }] } ] },
+  ],
+};

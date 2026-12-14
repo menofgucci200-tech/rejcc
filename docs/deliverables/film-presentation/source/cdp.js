@@ -3,6 +3,15 @@
 const { spawn } = require('child_process');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Aucune mention de l'abonnement ni de son prix dans les films : ces éléments sont masqués à la capture
+// (encart du back-office, entrées de menu, liens de pied de page, étiquettes). L'application n'est pas modifiée.
+const SANS_ABONNEMENT = `(() => { const RE = /abonn|10[\\s\\u00a0\\u202f]000[\\s\\u00a0\\u202f]*F|^\\s*À jour ·/i;
+  const masquer = () => { if (!document.body) return; const w = document.createTreeWalker(document.body, 4); const l = [];
+    while (w.nextNode()) { const n = w.currentNode; if (/(127\\.0\\.0\\.1|localhost)(:80\\d\\d)?/.test(n.textContent) && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) n.textContent = n.textContent.replace(/(127\\.0\\.0\\.1|localhost)(:80\\d\\d)?/g, 'rejcc.org'); if (RE.test(n.textContent) && !/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(n.parentElement.tagName)) l.push(n.parentElement); }
+    for (const e of l) { const c = e.closest('[data-encart-abonnement]') || [...(function* (x) { while (x && x !== document.body) { yield x; x = x.parentElement; } })(e)].find((x) => x.querySelector && [...x.querySelectorAll('button')].some((b) => /activer les abonnements/i.test(b.textContent)) && /rounded/.test(x.className)) || e.closest('nav a, aside a, footer li, footer a, label') || e;
+      if (c.style.display !== 'none') c.style.setProperty('display', 'none', 'important'); } };
+  let p = false; const plan = () => { if (p) return; p = true; Promise.resolve().then(() => { p = false; masquer(); }); };
+  new MutationObserver(plan).observe(document, { childList: true, subtree: true, characterData: true }); document.addEventListener('DOMContentLoaded', masquer); })()`;
 async function launch({ port = 9333, profile }) {
   const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--force-color-profile=srgb',
@@ -20,6 +29,7 @@ async function launch({ port = 9333, profile }) {
   const once = (m, ms = 30000) => new Promise((r) => { waiters.push({ m, r }); setTimeout(r, ms); });
   await send('Page.enable'); await send('Runtime.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', { source: "try{sessionStorage.setItem('rejcc_intro_seen','1')}catch(e){}" });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: SANS_ABONNEMENT });
   const api = {
     send,
     async size(w, h, mobile = false, dpr = 1) {

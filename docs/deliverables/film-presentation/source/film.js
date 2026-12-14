@@ -2,7 +2,7 @@
 // Tout est fonction du temps : window.renderAt(t) (promesse, attend le décodage des images).
 // Le calage suit la voix off : cues.js (généré par voix.py à partir de script.json).
 const Q = new URLSearchParams(location.search);
-const REC = Q.get('rec') || '/private/tmp/claude-501/-Users-lkmdigital-Documents-Projets-REJCC/7e6f4d0a-63c5-42eb-9b72-1805d4980ced/scratchpad';
+const REC = Q.get('rec') || 'rec';
 const CU = window.CUES.cues, END = window.CUES.end, FPS = 30;
 const cs = (i) => CU[i].start, ce = (i) => CU[i].end;
 const $ = (s, r = document) => r.querySelector(s);
@@ -26,7 +26,7 @@ const scenes = [];
 function scene(a, b, cls, build, render) { const el = H(`<div class="scene ${cls}"></div>`, stage); const s = { a, b, el, ...build(el) }; s.render = (t) => render.call(s, t); scenes.push(s); return s; }
 const vis = (t, a, b, dIn = 0.6, dOut = 0.45) => clamp(P(t, a, dIn, E.out3) * (1 - P(t, b - dOut, dOut, E.io)));
 
-function browser(parent, { x, y, w, src, url = 'rejcc.site', ratio = 1200 / 1920, z = 1 }) {
+function browser(parent, { x, y, w, src, url = 'rejcc.org', ratio = 1200 / 1920, z = 1 }) {
   const h = Math.round(w * ratio);
   const el = H(`<div class="browser" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z}"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 ${url}</div></div><div class="view" style="height:${h}px"><img alt=""></div></div>`, parent);
   const img = $('img', el); if (src) setSrc(img, src);
@@ -92,7 +92,7 @@ const chapSpans = [...hud.querySelectorAll('.chap span')];
    Repères de temps, tirés de la voix off
    ===================================================================== */
 const T = {
-  s1: cs(2) - 0.5, s2: cs(4) - 0.6, s2b: cs(6) - 0.2, s3: cs(7) - 0.5, s4: cs(13) - 0.6, s5: cs(19) - 0.6, s6: cs(20) - 0.7,
+  s1: cs(2) - 0.5, s2: cs(4) - 0.6, s2b: cs(6) - 0.2, s3: cs(7) - 0.5, s4: cs(12) - 0.6, s5: cs(18) - 0.6, s6: cs(19) - 0.7,
 };
 T.end = END;
 
@@ -122,10 +122,10 @@ scene(T.s1, T.s2, 'bg-navy', (el) => {
   const tb = titleBlock(el, { x: 120, y: 150, w: 1400, kicker: 'Une seule plateforme', lines: ['Trois <span class="caslon azure">interfaces.</span>'], size: 120 });
   const c3 = cs(3), d3 = ce(3) - c3;
   const marks = [c3 - 0.2, c3 + d3 * 0.3, c3 + d3 * 0.72];
-  const b1 = browser(el, { x: 110, y: 470, w: 700, src: shot('d_site_home'), url: 'rejcc.site' });
+  const b1 = browser(el, { x: 110, y: 470, w: 700, src: shot('d_site_home'), url: 'rejcc.org' });
   const p1 = phone(el, { x: 1000, y: 380, w: 250, src: shot('p_m_accueil'), z: 3 });
-  const b2 = browser(el, { x: 860, y: 520, w: 560, src: shot('d_m_accueil'), url: 'rejcc.site/espace-membre', z: 2 });
-  const b3 = browser(el, { x: 1300, y: 470, w: 520, src: shot('d_adm_accueil'), url: 'admin.rejcc.site', z: 1 });
+  const b2 = browser(el, { x: 860, y: 520, w: 560, src: shot('d_m_accueil'), url: 'rejcc.org/espace-membre', z: 2 });
+  const b3 = browser(el, { x: 1300, y: 470, w: 520, src: shot('d_adm_accueil'), url: 'dashboard.rejcc.org/admin', z: 1 });
   const lab = (x, y, n, a, b) => H(`<div class="abs" style="left:${x}px;top:${y}px;width:420px"><div class="num">${n}</div><div style="font-weight:800;font-size:30px;margin-top:4px">${a}</div><div style="font-size:21px;opacity:.7;margin-top:4px">${b}</div></div>`, el);
   const l1 = lab(130, 930, '01', 'Le site public', 'Découvrir le réseau');
   const l2 = lab(880, 930, '02', "L'espace membre", 'Ordinateur et application mobile');
@@ -147,12 +147,12 @@ const NH = 480; // images de l'enregistrement « home »
 scene(T.s2, T.s3, 'bg-navy', (el) => {
   const tb = titleBlock(el, { x: 110, y: 200, w: 470, kicker: '01 · Site public', lines: ['Découvrir', '<span class="caslon azure">le réseau.</span>'], size: 88 });
   const kw = ['Mission', 'Cinq valeurs', 'CathoImpact'].map((w, i) => H(`<div class="tag" style="left:110px;top:${560 + i * 76}px">${w}</div>`, el));
-  const main = browser(el, { x: 590, y: 150, w: 1230, url: 'rejcc.site' });
+  const main = browser(el, { x: 590, y: 150, w: 1230, url: 'rejcc.org' });
   // montage des autres pages
-  const pages = [['d_site_evenements', 'rejcc.site/evenements', 'Agenda'], ['d_site_actualites', 'rejcc.site/actualites', 'Actualités'], ['d_site_projets', 'rejcc.site/projets', 'Projets'], ['d_site_emplois', 'rejcc.site/emplois', 'Emplois & stages']];
+  const pages = [['d_site_evenements', 'rejcc.org/evenements', 'Agenda'], ['d_site_actualites', 'rejcc.org/actualites', 'Actualités'], ['d_site_projets', 'rejcc.org/projets', 'Projets'], ['d_site_emplois', 'rejcc.org/emplois', 'Emplois & stages']];
   const mont = pages.map(([s, u], i) => browser(el, { x: 160 + i * 150, y: 210 + i * 70, w: 940, src: shot(s), url: u, z: 2 + i }));
   const mtags = pages.map(([, , l], i) => H(`<div class="tag navy" style="left:${1150}px;top:${300 + i * 80}px">${l}</div>`, el));
-  const ver = browser(el, { x: 560, y: 190, w: 1100, src: shot('d_site_verifier'), url: 'rejcc.site/verifier', z: 10 });
+  const ver = browser(el, { x: 560, y: 190, w: 1100, src: shot('d_site_verifier'), url: 'rejcc.org/verifier', z: 10 });
   const ok = H(`<div class="tag" style="left:1380px;top:700px;z-index:11;font-size:24px"><span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1f9d55;color:#fff">✓</span>Certificat authentique</div>`, el);
   return { tb, kw, main, mont, mtags, ver, ok };
 }, function (t) {
@@ -176,10 +176,10 @@ const FORM = { x: 520, w: 880 }; // zone utile du formulaire dans la capture (19
 scene(T.s3, T.s4, 'bg-navy', (el) => {
   const tb = titleBlock(el, { x: 110, y: 200, w: 560, kicker: "02 · L'adhésion", lines: ['Rejoindre', '<span class="caslon azure">le réseau.</span>'], size: 88 });
   // 1) clic sur Adhérer
-  const home = browser(el, { x: 590, y: 150, w: 1230, src: `${REC}/rec_home/f0000.jpg`, url: 'rejcc.site' });
+  const home = browser(el, { x: 590, y: 150, w: 1230, src: `${REC}/rec_home/f0000.jpg`, url: 'rejcc.org' });
   // 2) formulaire : fenêtre étroite centrée sur le formulaire
   const fw = 760, fz = fw / FORM.w;
-  const form = H(`<div class="browser" style="left:1000px;top:110px;width:${fw}px"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 rejcc.site/adhesion</div></div><div class="view" style="height:900px"></div></div>`, el);
+  const form = H(`<div class="browser" style="left:1000px;top:110px;width:${fw}px"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 rejcc.org/adhesion</div></div><div class="view" style="height:900px"></div></div>`, el);
   const fv = $('.view', form);
   const steps = [0, 1, 2, 3, 4, 5, 6].map((i) => { const im = H(`<img alt="" src="${shot('d_adh_' + i)}">`, fv); im.style.width = (1920 * fz) + 'px'; im.style.left = (-FORM.x * fz) + 'px'; return im; });
   const recap = H(`<img alt="" src="${shot('d_adh_7_full')}">`, fv); recap.style.width = (1920 * fz) + 'px'; recap.style.left = (-FORM.x * fz) + 'px';
@@ -187,28 +187,19 @@ scene(T.s3, T.s4, 'bg-navy', (el) => {
   const labels = ['Informations générales', 'Diocèse & paroisse', 'Profil', 'Compétences', 'Entrepreneuriat', 'Projet futur', 'Attentes', 'Récapitulatif'];
   const list = H(`<div class="abs list" style="left:110px;top:520px">${labels.map((l, i) => `<div class="it"><b>${i + 1}</b>${l}</div>`).join('')}</div>`, el);
   // 3) suivi
-  const suivi = browser(el, { x: 590, y: 150, w: 1230, src: shot('d_site_suivi_resultat'), url: 'rejcc.site/suivre-ma-candidature' });
+  const suivi = browser(el, { x: 590, y: 150, w: 1230, src: shot('d_site_suivi_resultat'), url: 'rejcc.org/suivre-ma-candidature' });
   // 4) validation par le Bureau + e-mail + connexion
-  const adm = browser(el, { x: 590, y: 150, w: 1230, src: shot('d_adm_adhesions'), url: 'admin.rejcc.site/adhesions' });
+  const adm = browser(el, { x: 590, y: 150, w: 1230, src: shot('d_adm_adhesions'), url: 'dashboard.rejcc.org/admin/adhesions' });
   const okb = H(`<div class="tag" style="left:1440px;top:330px;z-index:5"><span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1f9d55;color:#fff;font-size:18px">✓</span>Candidature approuvée</div>`, el);
   const mail = H(`<div class="mail" style="left:1060px;top:300px;z-index:6"><div class="hd"><img src="brand/rejcc-logo-white.svg" alt=""><div><div style="font-weight:800;font-size:22px">REJCC</div><div style="opacity:.75;font-size:16px">Bienvenue dans le réseau</div></div></div>
     <div class="bd"><h3>Bienvenue, Rodrigue !</h3>Votre candidature a été acceptée par le Bureau exécutif. Votre espace membre est prêt : connectez-vous avec l'adresse e-mail et le mot de passe choisis lors de votre adhésion.<br><span class="btn">Accéder à mon espace →</span></div></div>`, el);
-  const login = browser(el, { x: 590, y: 150, w: 1230, src: shot('d_site_connexion'), url: 'rejcc.site/connexion', z: 7 });
-  // 5) abonnement
-  const abo = browser(el, { x: 590, y: 150, w: 1230, src: shot('d_m_abonnement_full'), url: 'rejcc.site/espace-membre/abonnement' });
-  const price = H(`<div class="abs" style="left:110px;top:430px;width:440px;z-index:5"><div class="kicker"><i></i><span>Abonnement annuel</span></div><div class="anton" style="font-size:104px;margin-top:22px">10 000<br><span style="font-size:60px">F CFA <span class="caslon azure" style="font-size:64px">par an</span></span></div><div style="font-weight:700;font-size:22px;opacity:.75;margin-top:14px">Sans renouvellement automatique</div></div>`, el);
-  const pays = H(`<div class="abs" style="left:110px;top:760px;display:flex;flex-wrap:wrap;gap:12px;width:470px;z-index:5">
-    <span class="tag" style="position:relative"><img src="brand/orange_money.png" style="height:28px;border-radius:6px" alt="">Orange Money</span>
-    <span class="tag" style="position:relative"><span style="width:28px;height:28px;border-radius:6px;background:#ffcb05;display:inline-block"></span>MTN MoMo</span>
-    <span class="tag" style="position:relative"><span style="width:28px;height:28px;border-radius:6px;background:#0067b1;display:inline-block"></span>Moov Money</span>
-    <span class="tag" style="position:relative"><img src="brand/wave.jpg" style="height:28px;border-radius:6px" alt="">Wave</span>
-    <span class="tag" style="position:relative">💳 Carte bancaire</span></div>`, el);
-  return { tb, home, form, steps, recap, fin, list, items: [...list.children], suivi, adm, okb, mail, login, abo, price, pays };
+  const login = browser(el, { x: 590, y: 150, w: 1230, src: shot('d_site_connexion'), url: 'rejcc.org/connexion', z: 7 });
+  return { tb, home, form, steps, recap, fin, list, items: [...list.children], suivi, adm, okb, mail, login };
 }, function (t) {
   const a = this.a;
-  const c8 = cs(8), c9 = cs(9), c10 = cs(10), c11 = cs(11), c12 = cs(12);
+  const c8 = cs(8), c9 = cs(9), c10 = cs(10), c11 = cs(11), c12 = this.b;
   // 1) Adhérer
-  titleAnim(this.tb, t, a + 0.1, c12 - 0.3);
+  titleAnim(this.tb, t, a + 0.1, c12);
   devIn(this.home, t, a, c8 - 0.1, { dy: 60 });
   // 2) formulaire : 7 écrans pendant la phrase 8, récapitulatif puis confirmation pendant la phrase 9
   const fA = c8 - 0.35, fB = c10 - 0.2;
@@ -228,7 +219,6 @@ scene(T.s3, T.s4, 'bg-navy', (el) => {
   this.items.forEach((it, i) => { it.className = 'it' + (i === step && t < finA ? ' on' : i < step || t >= finA ? ' done' : ''); });
   // 3) suivi
   devIn(this.suivi, t, c10 - 0.3, c11 - 0.1, { dy: 100 });
-  scrollImg(this.suivi, P(t, c10 + 0.6, 1.6, E.io) * 260);
   // 4) Bureau + e-mail + connexion
   const d11 = ce(11) - c11;
   devIn(this.adm, t, c11 - 0.2, c12 - 0.1, { dy: 100 });
@@ -237,11 +227,6 @@ scene(T.s3, T.s4, 'bg-navy', (el) => {
   this.mail.style.opacity = P(t, mA, 0.6) * (1 - P(t, ce(11) - 1.1, 0.4));
   this.mail.style.transform = `translateY(${(1 - P(t, mA, 0.9)) * 120}px) rotate(${(1 - P(t, mA, 0.9)) * -3}deg)`;
   devIn(this.login, t, ce(11) - 1.0, c12 - 0.1, { dy: 80 });
-  // 5) abonnement
-  devIn(this.abo, t, c12 - 0.3, this.b, { dy: 100 });
-  scrollImg(this.abo, P(t, c12 + 2, 3.2, E.io) * 420);
-  fade(this.price, t, c12 + 1.6, this.b); fade(this.pays, t, c12 + 4.2, this.b);
-  this.tb.el.style.opacity = t > c12 + 1.2 ? 1 - P(t, c12 + 1.2, 0.4) : 1;
 });
 tracks.push({ a: T.s3 + 0.6, b: cs(8) - 0.1, keys: [[T.s3 + 0.6, 1300, 700], [T.s3 + 2.0, 590 + 1655 * (1230 / 1920), 150 + 40 + 46 * (1230 / 1920)], [cs(8) - 0.1, 590 + 1655 * (1230 / 1920), 150 + 40 + 46 * (1230 / 1920)]], clicks: [T.s3 + 2.15] });
 // clic « Approuver » : coordonnées dans la capture du back-office (1920 px), converties dans la fenêtre
@@ -252,24 +237,25 @@ tracks.push({ a: cs(11) + 0.3, b: cs(11) + 3.0, keys: [[cs(11) + 0.3, 1200, 800]
 const ND = 240;
 scene(T.s4, T.s5, 'bg-navy', (el) => {
   const tb = titleBlock(el, { x: 110, y: 200, w: 470, kicker: '03 · Espace membre', lines: ['Votre', '<span class="caslon azure">espace.</span>'], size: 96 });
-  const dash = browser(el, { x: 590, y: 150, w: 1230, url: 'rejcc.site/espace-membre' });
+  const dash = browser(el, { x: 590, y: 150, w: 1230, url: 'rejcc.org/espace-membre' });
   // carte de membre
   const cardWrap = H(`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;perspective:1800px"></div>`, el);
-  const card = H(`<div class="abs" style="left:250px;top:250px;width:1420px;height:440px;overflow:hidden;border-radius:26px;transform-style:preserve-3d"><img src="${shot('d_m_carte')}" style="position:absolute;left:-420px;top:-268px;width:1920px" alt=""></div>`, cardWrap);
+  const face = (x, w) => `<div style="position:absolute;left:${x - 420}px;top:4px;width:${w}px;height:433px;overflow:hidden;border-radius:87px;box-shadow:0 50px 90px -40px rgba(0,0,0,.7)"><img src="${shot('d_m_carte')}" style="position:absolute;left:${-x}px;top:-272px;width:1920px" alt=""></div>`;
+  const card = H(`<div class="abs" style="left:250px;top:250px;width:1420px;height:440px;transform-style:preserve-3d">${face(422, 687)}${face(1142, 687)}</div>`, cardWrap);
   const cardTag = H(`<div class="tag red" style="left:250px;top:740px">Carte de membre numérique · QR code</div>`, el);
   const cardPh = phone(el, { x: 1380, y: 150, w: 330, src: shot('p_m_carte_presenter'), z: 4 });
   const acts = ['Présenter', 'Imprimer', 'Enregistrer en image'].map((w, i) => H(`<div class="tag" style="left:${250 + i * 250}px;top:830px">${w}</div>`, el));
   // réseau : annuaire, groupes, messagerie
   const net = [['d_m_annuaire', 'annuaire', 'Annuaire'], ['d_m_groupes', 'groupes', 'Groupes sectoriels'], ['d_m_messagerie_fil', 'messagerie', 'Messagerie']].map(([s, u, l], i) => ({
-    b: browser(el, { x: 230 + i * 170, y: 170 + i * 80, w: 1150, src: shot(s), url: 'rejcc.site/espace-membre/' + u, z: 2 + i }),
+    b: browser(el, { x: 230 + i * 170, y: 170 + i * 80, w: 1150, src: shot(s), url: 'rejcc.org/espace-membre/' + u, z: 2 + i }),
     l: H(`<div class="tag navy" style="left:${1420}px;top:${330 + i * 84}px;z-index:9">${l}</div>`, el) }));
   // progresser
   const grow = [['d_m_formation1', 'formations/3', 'Formations en ligne'], ['d_m_parcours', 'parcours', 'Parcours guidés'], ['d_m_certificats', 'certificats', 'Certificats vérifiables'], ['d_m_mentorat', 'mentorat', 'Mentorat']].map(([s, u, l], i) => ({
-    b: browser(el, { x: 590, y: 150, w: 1230, src: shot(s), url: 'rejcc.site/espace-membre/' + u, z: 2 + i }),
+    b: browser(el, { x: 590, y: 150, w: 1230, src: shot(s), url: 'rejcc.org/espace-membre/' + u, z: 2 + i }),
     l: H(`<div class="tag" style="left:110px;top:${560 + i * 76}px">${l}</div>`, el) }));
   // opportunités : grille 2 × 2
   const opp = [['d_m_evenements', 'Événements'], ['d_m_projets', 'Projets'], ['d_m_emplois', 'Emplois & stages'], ['d_m_marketplace', 'Marketplace']].map(([s, l], i) => ({
-    b: browser(el, { x: 150 + (i % 2) * 830, y: 150 + Math.floor(i / 2) * 455, w: 790, src: shot(s), url: 'rejcc.site/espace-membre', ratio: 0.48 }),
+    b: browser(el, { x: 150 + (i % 2) * 830, y: 150 + Math.floor(i / 2) * 455, w: 790, src: shot(s), url: 'rejcc.org/espace-membre', ratio: 0.48 }),
     l: H(`<div class="tag red" style="left:${180 + (i % 2) * 830}px;top:${490 + Math.floor(i / 2) * 455}px;z-index:5">${l}</div>`, el) }));
   // application mobile
   const ph = [['p_m_accueil', 0], ['p_m_messagerie', 1], ['p_m_notifications', 2]].map(([s, i]) => phone(el, { x: 520 + i * 380, y: 170, w: 330, src: shot(s), z: 2 + (i === 1 ? 2 : 0) }));
@@ -277,7 +263,7 @@ scene(T.s4, T.s5, 'bg-navy', (el) => {
   const toast = H(`<div class="toast" style="left:1290px;top:120px;z-index:8"><img src="brand/rejcc-monogram-white.svg" alt=""><div><b>REJCC</b> · maintenant<br>Nouvelle session live : « Rédiger son business plan », samedi à 10 h.</div></div>`, el);
   return { tb, dash, card, cardTag, cardPh, acts, net, grow, opp, ph, app, toast };
 }, function (t) {
-  const a = this.a, c14 = cs(14), c15 = cs(15), c16 = cs(16), c17 = cs(17), c18 = cs(18);
+  const a = this.a, c14 = cs(13), c15 = cs(14), c16 = cs(15), c17 = cs(16), c18 = cs(17);
   titleAnim(this.tb, t, a + 0.1, c14 - 0.1);
   // tableau de bord (défilement réel enregistré)
   devIn(this.dash, t, a, c14 - 0.1, { dy: 80 });
@@ -290,15 +276,15 @@ scene(T.s4, T.s5, 'bg-navy', (el) => {
   this.card.style.left = lerp(250, 60, P(t, c14 + 3.6, 1.2, E.io)) + 'px';
   fade(this.cardTag, t, c14 + 0.8, c15 - 0.1);
   devIn(this.cardPh, t, c14 + 3.8, c15 - 0.1, { dy: 220, rot: 4 });
-  this.acts.forEach((x, i) => pop(x, t, ce(14) - 3.2 + i * 0.5, c15 - 0.1));
+  this.acts.forEach((x, i) => pop(x, t, ce(13) - 3.2 + i * 0.5, c15 - 0.1));
   // réseau
-  const d15 = ce(15) - c15;
+  const d15 = ce(14) - c15;
   this.net.forEach(({ b, l }, i) => { const s = c15 - 0.3 + i * d15 * 0.3; devIn(b, t, s, c16 - 0.1, { dy: 150 }); pop(l, t, s + 0.4, c16 - 0.1); });
   // progresser
-  const d16 = ce(16) - c16;
+  const d16 = ce(15) - c16;
   this.grow.forEach(({ b, l }, i) => { const s = c16 - 0.3 + i * d16 * 0.22; const e = i < 3 ? c16 - 0.3 + (i + 1) * d16 * 0.22 + 0.5 : c17 - 0.1; devIn(b, t, s, e, { dy: 110 }); pop(l, t, s + 0.3, c17 - 0.1); });
   // opportunités
-  const d17 = ce(17) - c17;
+  const d17 = ce(16) - c17;
   this.opp.forEach(({ b, l }, i) => { const s = c17 - 0.3 + i * d17 * 0.18; devIn(b, t, s, c18 - 0.1, { dy: 90 }); pop(l, t, s + 0.4, c18 - 0.1); });
   // application
   titleAnim(this.app, t, c18 - 0.2, this.b);
@@ -312,11 +298,11 @@ scene(T.s4, T.s5, 'bg-navy', (el) => {
 scene(T.s5, T.s6, 'bg-navy', (el) => {
   const tb = titleBlock(el, { x: 110, y: 200, w: 470, kicker: '04 · Back-office', lines: ['En', '<span class="caslon azure">coulisses.</span>'], size: 96 });
   const ws = [['d_adm_accueil', 'Vue d’ensemble'], ['d_adm_adhesions', 'Adhésions'], ['d_adm_evenements', 'Contenus & événements'], ['d_adm_communication_statistiques', 'Statistiques']].map(([s, l], i) => ({
-    b: browser(el, { x: 600 + i * 50, y: 150 + i * 46, w: 1150, src: shot(s), url: 'admin.rejcc.site', z: 2 + i }),
+    b: browser(el, { x: 600 + i * 50, y: 150 + i * 46, w: 1150, src: shot(s), url: 'dashboard.rejcc.org/admin', z: 2 + i }),
     l: H(`<div class="tag" style="left:110px;top:${560 + i * 76}px">${l}</div>`, el) }));
   return { tb, ws };
 }, function (t) {
-  const a = this.a, c = cs(19), d = ce(19) - c;
+  const a = this.a, c = cs(18), d = ce(18) - c;
   titleAnim(this.tb, t, a + 0.1, this.b);
   this.ws.forEach(({ b, l }, i) => { const s = a + 0.1 + i * d * 0.24; devIn(b, t, s, this.b, { dy: 130 }); pop(l, t, s + 0.3, this.b); });
 });
@@ -326,17 +312,17 @@ scene(T.s6, END + 1, 'bg-navy', (el) => {
   const logo = H(`<img class="abs" src="brand/rejcc-logo-white.svg" style="left:50%;top:140px;height:260px;transform:translateX(-50%)" alt="">`, el);
   const l1 = H(`<div class="abs anton" style="left:0;right:0;top:470px;text-align:center;font-size:86px"><span class="mask"><span>Un réseau, des talents, <span class="caslon azure">une même foi.</span></span></span></div>`, el).querySelector('.mask > span');
   const l2 = H(`<div class="abs anton" style="left:0;right:0;top:600px;text-align:center;font-size:120px"><span class="mask"><span>Ensemble, <span class="caslon red" style="font-size:132px">pour l'excellence.</span></span></span></div>`, el).querySelector('.mask > span');
-  const url = H(`<div class="tag red" style="left:50%;top:820px;transform:translateX(-50%);font-size:34px;padding:18px 36px">rejcc.site</div>`, el);
+  const url = H(`<div class="tag red" style="left:50%;top:820px;transform:translateX(-50%);font-size:34px;padding:18px 36px">rejcc.org</div>`, el);
   const sub = H(`<div class="abs" style="left:0;right:0;top:920px;text-align:center;font-weight:800;font-size:20px;letter-spacing:.3em;text-transform:uppercase;opacity:.7">Réseau Entrepreneurial des Jeunes Chrétiens Catholiques · Côte d'Ivoire</div>`, el);
   const black = H(`<div class="abs" style="inset:0;background:#000;opacity:0;z-index:9"></div>`, el);
   return { logo, l1, l2, url, sub, black };
 }, function (t) {
   const a = this.a;
   this.logo.style.opacity = P(t, a, 1, E.out3); this.logo.style.transform = `translateX(-50%) scale(${lerp(0.9, 1, P(t, a, 1.6, E.out3))})`;
-  this.l1.style.transform = `translateY(${(1 - P(t, cs(20) - 0.1, 0.9)) * 120}%)`;
-  this.l2.style.transform = `translateY(${(1 - P(t, cs(21) - 0.1, 0.9)) * 120}%)`;
-  const u = P(t, cs(22) - 0.2, 0.7, E.back); this.url.style.opacity = clamp(u * 1.5); this.url.style.transform = `translateX(-50%) scale(${0.7 + 0.3 * u})`;
-  fade(this.sub, t, cs(22) + 0.4);
+  this.l1.style.transform = `translateY(${(1 - P(t, cs(19) - 0.1, 0.9)) * 120}%)`;
+  this.l2.style.transform = `translateY(${(1 - P(t, cs(20) - 0.1, 0.9)) * 120}%)`;
+  const u = P(t, cs(21) - 0.2, 0.7, E.back); this.url.style.opacity = clamp(u * 1.5); this.url.style.transform = `translateX(-50%) scale(${0.7 + 0.3 * u})`;
+  fade(this.sub, t, cs(21) + 0.4);
   this.black.style.opacity = P(t, END - 1.0, 1.0, E.io);
 });
 

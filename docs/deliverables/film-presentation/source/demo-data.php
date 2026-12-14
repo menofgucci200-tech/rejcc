@@ -187,3 +187,12 @@ foreach ($news as $k => [$cat, $t, $ex]) {
 }
 
 echo "Données de démonstration chargées dans rejcc_film.\n";
+
+/* Mise à jour du 14 décembre 2026 : dates à venir et noms d'intervenants réalistes. */
+foreach ([1 => '2026-12-19 10:00:00', 3 => '2026-12-17 19:00:00', 2 => '2027-01-09 08:30:00'] as $id => $d) {
+    DB::table('events')->where('id', $id)->update(['starts_at' => $d, 'ends_at' => date('Y-m-d H:i:s', strtotime($d) + 7200)]);
+}
+DB::table('events')->where('animateur', 'Christelle Membre9')->update(['animateur' => 'Christelle Aka']);
+DB::table('events')->where('animateur', 'Paul Expert')->update(['animateur' => 'Ismaël Traoré']);
+DB::table('users')->where('id', 3)->update(['name' => 'Awa Koné', 'prenom' => 'Awa', 'nom' => 'Koné']);
+DB::table('users')->where('id', 5)->update(['name' => 'Bokoua Yao', 'prenom' => 'Bokoua', 'nom' => 'Yao']);

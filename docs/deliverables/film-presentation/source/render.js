@@ -4,7 +4,7 @@ const [mode, a, b, c] = process.argv.slice(2); const SP = process.env.SP; const 
 (async () => {
   const br = await launch({ profile: `${SP}/chrome-render-${process.pid}`, port: 9350 + (process.pid % 40) });
   await br.size(1920, 1080, false, 1);
-  await br.go('file://' + path.resolve('film.html') + '?capture=1', 1500);
+  await br.go('file://' + path.resolve('film.html') + '?capture=1&rec=file://' + SP, 1500);
   await br.ev('document.fonts.ready.then(() => true)');
   const errs = await br.ev('window.__err || null'); if (errs) console.log(errs);
   if (mode === 'stills') {
