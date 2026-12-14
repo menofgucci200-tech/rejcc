@@ -1,5 +1,15 @@
 # Passage de rejcc.site à rejcc.org
 
+> **État au 14 décembre 2026 : bascule faite.** Le site, l'espace membre, l'API et le dashboard sont sur rejcc.org ; rejcc.site, www.rejcc.site et dashboard.rejcc.site redirigent (301) vers la même page ; api.rejcc.site répond toujours. Les textes enregistrés ont été convertis avec `domaine:migrer --sans-emails --appliquer`.
+>
+> **Reste à faire : les e-mails.** L'envoi et l'adresse affichée restent contact@rejcc.site. Pour passer à contact@rejcc.org :
+> 1. le REJCC saisit `MAIL_USERNAME` et `MAIL_PASSWORD` de la nouvelle boîte dans `REJCC-Backend/.env`, avec `MAIL_FROM_ADDRESS=contact@rejcc.org` ;
+> 2. ajouter `CONTACT_EMAIL=contact@rejcc.org` dans les `.env` du site et du dashboard ;
+> 3. `php artisan config:cache` dans les trois applications, puis `php artisan domaine:migrer --appliquer` côté API (convertit aussi les adresses e-mail) ;
+> 4. envoyer un e-mail de test.
+>
+> Retour en arrière : anciens `.env` dans `~/sauvegardes-rejcc/env-avant-rejcc-org-20261214-201106/` sur le serveur, à remettre en place puis `./deploy.sh --forcer`. Les navigateurs ayant mémorisé la redirection 301 peuvent continuer d'aller sur rejcc.org.
+
 Décisions prises :
 - le site, l'espace membre, l'API et le dashboard passent sur **rejcc.org** ;
 - les e-mails passent en **@rejcc.org** ;
