@@ -36,4 +36,14 @@ class DomaineTest extends TestCase
         $this->assertSame('Écrivez à contact@rejcc.org ou visitez https://rejcc.org/contact.', DB::table('legal_pages')->where('slug', 'cgu')->value('contenu'));
         $this->assertSame('contact@rejcc.org', json_decode(DB::table('site_settings')->where('key', 'contact.email')->value('value')));
     }
+
+    public function test_domaine_migrer_peut_garder_les_adresses_email(): void
+    {
+        DB::table('site_settings')->insert(['key' => 'contact.email', 'value' => json_encode('contact@rejcc.site'), 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('legal_pages')->where('slug', 'cgu')->update(['contenu' => 'Écrivez à contact@rejcc.site ou visitez https://rejcc.site/contact (rejcc.site).']);
+
+        $this->artisan('domaine:migrer', ['--sans-emails' => true, '--appliquer' => true])->assertSuccessful();
+        $this->assertSame('Écrivez à contact@rejcc.site ou visitez https://rejcc.org/contact (rejcc.org).', DB::table('legal_pages')->where('slug', 'cgu')->value('contenu'));
+        $this->assertSame('contact@rejcc.site', json_decode(DB::table('site_settings')->where('key', 'contact.email')->value('value')));
+    }
 }

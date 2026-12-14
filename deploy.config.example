@@ -29,8 +29,8 @@ DOSSIER_BACKEND="$HOME/domains/api.rejcc.site/repo-backend/REJCC-Backend"
 DOSSIER_FRONTEND="$HOME/domains/rejcc.site/repo-frontend/REJCC-Frontend"
 
 # --- Adresses publiques, pour la vérification finale
-URL_SITE="https://rejcc.site"
-URL_API="https://api.rejcc.site/api"
+URL_SITE="https://rejcc.org"
+URL_API="https://api.rejcc.org/api"
 
 # --- Programmes sur le serveur
 # Si la commande « php -v » du serveur n'affiche pas PHP 8.2 ou plus, indiquez

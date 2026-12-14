@@ -55,10 +55,10 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     // URL publique du site vitrine/espace membre (liens dans les e-mails).
-    'frontend_url' => env('FRONTEND_URL', 'https://rejcc.site'),
+    'frontend_url' => env('FRONTEND_URL', 'https://rejcc.org'),
 
     // Dashboard (administration et départements) : retour après la connexion du compte Google.
-    'dashboard_url' => env('DASHBOARD_URL', 'https://dashboard.rejcc.site'),
+    'dashboard_url' => env('DASHBOARD_URL', 'https://dashboard.rejcc.org'),
 
     /*
     |--------------------------------------------------------------------------

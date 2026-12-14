@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Anciennes adresses du dashboard (ex. « dashboard.rejcc.site ») : redirigées vers la même page sur APP_URL.
+    'domaines_rediriges' => array_values(array_filter(array_map('trim', explode(',', (string) env('DOMAINES_REDIRIGES', ''))))),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

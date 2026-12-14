@@ -88,9 +88,9 @@ fi
 : "${DOSSIER_BACKEND:=$HOME/domains/api.rejcc.site/repo-backend/REJCC-Backend}"
 : "${DOSSIER_FRONTEND:=$HOME/domains/rejcc.site/repo-frontend/REJCC-Frontend}"
 : "${DOSSIER_DASHBOARD:=$(dirname "$DOSSIER_FRONTEND")/REJCC-Dashboard}"
-: "${URL_SITE:=https://rejcc.site}"
-: "${URL_DASHBOARD:=https://dashboard.rejcc.site}"
-: "${URL_API:=https://api.rejcc.site/api}"
+: "${URL_SITE:=https://rejcc.org}"
+: "${URL_DASHBOARD:=https://dashboard.rejcc.org}"
+: "${URL_API:=https://api.rejcc.org/api}"
 : "${PHP:=php}"
 : "${COMPOSER_BIN:=}"
 : "${ASSETS:=auto}"
@@ -270,7 +270,7 @@ for d in "$DOSSIER_BACKEND" "$DOSSIER_FRONTEND"; do
 done
 ok "Dossiers backend et frontend trouvés"
 
-# Dashboard (dashboard.rejcc.site) : déployé s'il est installé sur le serveur.
+# Dashboard (dashboard.rejcc.org) : déployé s'il est installé sur le serveur.
 # Première installation : son dossier ne contient encore que .env, le code
 # arrive avec la mise à jour du dépôt ci-dessous.
 SERVICES=("$DOSSIER_BACKEND" "$DOSSIER_FRONTEND")
@@ -330,9 +330,9 @@ for d in "${SERVICES[@]}"; do
     [ "$(lire_env "$d/.env" APP_DEBUG)" = true ] && avert "$nom : APP_DEBUG=true dans .env. En production, mettez APP_DEBUG=false (sinon les erreurs affichent des informations internes)."
     [ "$(lire_env "$d/.env" APP_ENV)" = production ] || avert "$nom : APP_ENV n'est pas « production » dans .env."
 done
-[ -n "$(lire_env "$DOSSIER_FRONTEND/.env" BACKEND_API_URL)" ] || echec "REJCC-Frontend : BACKEND_API_URL est vide dans .env (ex. https://api.rejcc.site/api)."
+[ -n "$(lire_env "$DOSSIER_FRONTEND/.env" BACKEND_API_URL)" ] || echec "REJCC-Frontend : BACKEND_API_URL est vide dans .env (ex. https://api.rejcc.org/api)."
 if [ -f "$DOSSIER_DASHBOARD/.env" ]; then
-    [ -n "$(lire_env "$DOSSIER_DASHBOARD/.env" BACKEND_API_URL)" ] || echec "REJCC-Dashboard : BACKEND_API_URL est vide dans .env (ex. https://api.rejcc.site/api)."
+    [ -n "$(lire_env "$DOSSIER_DASHBOARD/.env" BACKEND_API_URL)" ] || echec "REJCC-Dashboard : BACKEND_API_URL est vide dans .env (ex. https://api.rejcc.org/api)."
     # Le coffre-fort des membres est chiffré avec la clé du site : même clé.
     [ "$(lire_env "$DOSSIER_DASHBOARD/.env" APP_KEY)" = "$(lire_env "$DOSSIER_FRONTEND/.env" APP_KEY)" ] \
         || echec "REJCC-Dashboard : APP_KEY doit être la même que celle de REJCC-Frontend (documents chiffrés des membres)."
@@ -340,7 +340,7 @@ if [ -f "$DOSSIER_DASHBOARD/.env" ]; then
         [ -n "$(lire_env "$DOSSIER_DASHBOARD/.env" "$v")" ] || echec "REJCC-Dashboard : $v est vide dans .env (fichiers partagés avec le site)."
     done
     [ -d "$(lire_env "$DOSSIER_DASHBOARD/.env" SHARED_PRIVATE_ROOT)" ] || echec "REJCC-Dashboard : SHARED_PRIVATE_ROOT ne désigne pas un dossier existant."
-    [ -n "$(lire_env "$DOSSIER_FRONTEND/.env" DASHBOARD_URL)" ] || avert "REJCC-Frontend : DASHBOARD_URL est vide dans .env (ex. https://dashboard.rejcc.site) : /admin n'y renverra pas."
+    [ -n "$(lire_env "$DOSSIER_FRONTEND/.env" DASHBOARD_URL)" ] || avert "REJCC-Frontend : DASHBOARD_URL est vide dans .env (ex. https://dashboard.rejcc.org) : /admin n'y renverra pas."
 fi
 [ -n "$(lire_env "$DOSSIER_BACKEND/.env" CERTIFICATS_CLE_SIGNATURE)" ] || avert "REJCC-Backend : CERTIFICATS_CLE_SIGNATURE est vide dans .env. Les certificats ne seront pas signés électroniquement."
 case "$(lire_env "$DOSSIER_BACKEND/.env" MAIL_MAILER)" in

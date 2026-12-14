@@ -41,7 +41,7 @@ return [
 
     // Site public et espace membre (autre application) : liens sortants du dashboard.
     'site' => [
-        'url' => env('SITE_URL', 'https://rejcc.site'),
+        'url' => env('SITE_URL', 'https://rejcc.org'),
         'contact_email' => env('CONTACT_EMAIL', 'contact@rejcc.site'),
     ],
 

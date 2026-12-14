@@ -41,7 +41,7 @@ return [
 
     // Dashboard (administration et départements du Bureau) : autre application.
     'dashboard' => [
-        'url' => env('DASHBOARD_URL', 'https://dashboard.rejcc.site'),
+        'url' => env('DASHBOARD_URL', 'https://dashboard.rejcc.org'),
     ],
 
     // Search Console : code de la balise « google-site-verification » (méthode Balise HTML).
